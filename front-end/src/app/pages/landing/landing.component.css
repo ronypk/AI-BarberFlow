@@ -1,0 +1,19 @@
+.faq{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:start;max-width:1100px}
+.faq-col h2{margin-top:0}
+.faq-col .btn{margin-top:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mute)}
+.showcase{max-width:1100px}
+.mock{padding:20px;margin-bottom:24px}
+.mock-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.days{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.day{flex:1;min-width:56px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:.8rem}
+.day b{display:block;font-size:1.1rem}
+.day.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.slot{text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+.slot.taken{opacity:.4;text-decoration:line-through}
+.slot.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mock-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){.faq{grid-template-columns:1fr}}

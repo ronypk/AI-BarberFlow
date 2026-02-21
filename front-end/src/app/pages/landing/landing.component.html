@@ -1,0 +1,57 @@
+<section class="hero">
+  <h1>Book your barber. Run your shop.</h1>
+  <p>Customers find nearby barber shops and book appointments. Shop owners manage everything in one place.</p>
+  <a class="btn" routerLink="/signup" [queryParams]="{ role: 'customer' }">I'm a Customer</a>
+  <a class="btn ghost" routerLink="/signup" [queryParams]="{ role: 'owner' }">I own a Shop</a>
+</section>
+
+<section class="faq wrap">
+  <div class="faq-col customer">
+    <h2>For customers</h2>
+    <details *ngFor="let f of customerFaqs">
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    <a class="btn" routerLink="/signup" [queryParams]="{ role: 'customer' }">I'm a Customer – Sign up free</a>
+  </div>
+  <div class="faq-col owner">
+    <h2>For shop owners</h2>
+    <details *ngFor="let f of ownerFaqs">
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    <a class="btn" routerLink="/signup" [queryParams]="{ role: 'owner' }">I own a Shop – Get started</a>
+  </div>
+</section>
+
+<section class="wrap showcase">
+  <h2>Booking made simple for customers</h2>
+  <div class="card mock">
+    <div class="mock-head"><b>Book an appointment</b><span class="muted">Classic Cuts · Marcus Reed</span></div>
+    <div class="days">
+      <span class="day">Mon<b>16</b></span><span class="day on">Tue<b>17</b></span><span class="day">Wed<b>18</b></span>
+      <span class="day">Thu<b>19</b></span><span class="day">Fri<b>20</b></span><span class="day">Sat<b>21</b></span>
+    </div>
+    <div class="slots">
+      <span *ngFor="let s of slots" class="slot" [ngClass]="s.s">{{ s.t }}</span>
+    </div>
+    <div class="mock-foot"><span>Haircut + Beard · 45 min</span><span class="btn">Confirm booking</span></div>
+  </div>
+
+  <h2>Manage your whole shop</h2>
+  <div class="card mock">
+    <div class="mock-head"><b>Shop dashboard</b><span class="muted">Classic Cuts</span></div>
+    <div class="stats">
+      <div class="card stat" *ngFor="let s of stats"><b>{{ s.v }}</b><span>{{ s.l }}</span></div>
+    </div>
+    <h3>Employees</h3>
+    <table>
+      <thead><tr><th>Name</th><th>Role</th><th>Bookings today</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let e of employees">
+          <td>{{ e.n }}</td><td>{{ e.r }}</td><td>{{ e.b }}</td><td><span class="pill">{{ e.st }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
