@@ -1,0 +1,1488 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "shop-1",
+      "email": "shop1@gmail.com",
+      "phone": "01745181794",
+      "role": "owner",
+      "password": "$2a$10$qT8k1hUDehjtukB5/sVYl.UBeAfizkJ2AfG8q4czeOi9uu2soL7l.",
+      "createdAt": "2026-11-16T06:22:53.761Z"
+    },
+    {
+      "id": 3,
+      "name": "Rony pramanik (971)",
+      "email": "customer1@gmai.com",
+      "phone": "01745181794",
+      "role": "customer",
+      "password": "$2a$10$t3//UdeS/fJvuVkb6z70UOmpFnwF4rnt/u.KRLGv.vogWQr1IMTb2",
+      "createdAt": "2026-11-16T06:23:31.472Z"
+    },
+    {
+      "id": 189,
+      "name": "shop-2",
+      "email": "shop2@gmail.com",
+      "phone": "01711000000",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Dhanmondi, Dhaka",
+      "city": "Dhaka",
+      "lat": 23.7806,
+      "lng": 90.4075,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 198,
+      "name": "shop-3",
+      "email": "shop3@gmail.com",
+      "phone": "01711001111",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Gulshan, Dhaka",
+      "city": "Dhaka",
+      "lat": 23.8206,
+      "lng": 90.4275,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 207,
+      "name": "shop-4",
+      "email": "shop4@gmail.com",
+      "phone": "01711002222",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Uttara, Dhaka",
+      "city": "Dhaka",
+      "lat": 23.8906,
+      "lng": 90.3975,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 216,
+      "name": "shop-5",
+      "email": "shop5@gmail.com",
+      "phone": "01711003333",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Mirpur, Dhaka",
+      "city": "Dhaka",
+      "lat": 23.8306,
+      "lng": 90.3575,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 225,
+      "name": "shop-6",
+      "email": "shop6@gmail.com",
+      "phone": "01711004444",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "GEC Circle, Chattogram",
+      "city": "Chattogram",
+      "lat": 22.3569,
+      "lng": 91.7832,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 234,
+      "name": "shop-7",
+      "email": "shop7@gmail.com",
+      "phone": "01711005555",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Agrabad, Chattogram",
+      "city": "Chattogram",
+      "lat": 22.3269,
+      "lng": 91.8032,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 243,
+      "name": "shop-8",
+      "email": "shop8@gmail.com",
+      "phone": "01711006666",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Khulshi, Chattogram",
+      "city": "Chattogram",
+      "lat": 22.3769,
+      "lng": 91.8132,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 252,
+      "name": "shop-9",
+      "email": "shop9@gmail.com",
+      "phone": "01711007777",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Pahartali, Chattogram",
+      "city": "Chattogram",
+      "lat": 22.4269,
+      "lng": 91.7632,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 261,
+      "name": "shop-10",
+      "email": "shop10@gmail.com",
+      "phone": "01711008888",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Shaheb Bazar, Rajshahi",
+      "city": "Rajshahi",
+      "lat": 24.3745,
+      "lng": 88.6042,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 270,
+      "name": "shop-11",
+      "email": "shop11@gmail.com",
+      "phone": "01711009999",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Uposhohor, Rajshahi",
+      "city": "Rajshahi",
+      "lat": 24.4045,
+      "lng": 88.6242,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 279,
+      "name": "shop-12",
+      "email": "shop12@gmail.com",
+      "phone": "01711011110",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Kazla, Rajshahi",
+      "city": "Rajshahi",
+      "lat": 24.3345,
+      "lng": 88.6342,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 288,
+      "name": "shop-13",
+      "email": "shop13@gmail.com",
+      "phone": "01711012221",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Sonadanga, Khulna",
+      "city": "Khulna",
+      "lat": 22.8456,
+      "lng": 89.5403,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 297,
+      "name": "shop-14",
+      "email": "shop14@gmail.com",
+      "phone": "01711013332",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Khalishpur, Khulna",
+      "city": "Khulna",
+      "lat": 22.8856,
+      "lng": 89.5203,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 306,
+      "name": "shop-15",
+      "email": "shop15@gmail.com",
+      "phone": "01711014443",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Daulatpur, Khulna",
+      "city": "Khulna",
+      "lat": 22.9056,
+      "lng": 89.5503,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 315,
+      "name": "shop-16",
+      "email": "shop16@gmail.com",
+      "phone": "01711015554",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Zindabazar, Sylhet",
+      "city": "Sylhet",
+      "lat": 24.8949,
+      "lng": 91.8687,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 324,
+      "name": "shop-17",
+      "email": "shop17@gmail.com",
+      "phone": "01711016665",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Ambarkhana, Sylhet",
+      "city": "Sylhet",
+      "lat": 24.9149,
+      "lng": 91.8787,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 333,
+      "name": "shop-18",
+      "email": "shop18@gmail.com",
+      "phone": "01711017776",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Subid Bazar, Sylhet",
+      "city": "Sylhet",
+      "lat": 24.8649,
+      "lng": 91.8487,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 342,
+      "name": "shop-19",
+      "email": "shop19@gmail.com",
+      "phone": "01711018887",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Sadar Road, Barishal",
+      "city": "Barishal",
+      "lat": 22.701,
+      "lng": 90.3535,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 351,
+      "name": "shop-20",
+      "email": "shop20@gmail.com",
+      "phone": "01711019998",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Rupatoli, Barishal",
+      "city": "Barishal",
+      "lat": 22.731,
+      "lng": 90.3635,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 360,
+      "name": "shop-21",
+      "email": "shop21@gmail.com",
+      "phone": "01711021109",
+      "role": "owner",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Nathullabad, Barishal",
+      "city": "Barishal",
+      "lat": 22.681,
+      "lng": 90.3935,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 369,
+      "name": "customer-1",
+      "email": "customer1@gmail.com",
+      "phone": "01812000000",
+      "role": "customer",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Farmgate, Dhaka",
+      "city": "Dhaka",
+      "lat": 23.8006,
+      "lng": 90.4175,
+      "createdAt": "2026-11-16T06:37:00.294Z"
+    },
+    {
+      "id": 370,
+      "name": "customer-2",
+      "email": "customer2@gmail.com",
+      "phone": "01812001357",
+      "role": "customer",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Nasirabad, Chattogram",
+      "city": "Chattogram",
+      "lat": 22.3719,
+      "lng": 91.8032,
+      "createdAt": "2026-11-16T06:37:00.294Z"
+    },
+    {
+      "id": 371,
+      "name": "customer-3",
+      "email": "customer3@gmail.com",
+      "phone": "01812002714",
+      "role": "customer",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Boalia, Rajshahi",
+      "city": "Rajshahi",
+      "lat": 24.3845,
+      "lng": 88.6142,
+      "createdAt": "2026-11-16T06:37:00.294Z"
+    },
+    {
+      "id": 372,
+      "name": "customer-4",
+      "email": "customer4@gmail.com",
+      "phone": "01812004071",
+      "role": "customer",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Boyra, Khulna",
+      "city": "Khulna",
+      "lat": 22.8656,
+      "lng": 89.5303,
+      "createdAt": "2026-11-16T06:37:00.294Z"
+    },
+    {
+      "id": 373,
+      "name": "customer-5",
+      "email": "customer5@gmail.com",
+      "phone": "01812005428",
+      "role": "customer",
+      "password": "$2a$10$vhqc2NdqhZEGkQwoc9ZzFOf.5kUI8cQ4MOEQvJ817OFLxAC2DytDW",
+      "address": "Lakkatura, Sylhet",
+      "city": "Sylhet",
+      "lat": 24.9199,
+      "lng": 91.8887,
+      "createdAt": "2026-11-16T06:37:00.294Z"
+    }
+  ],
+  "shops": [
+    {
+      "id": 2,
+      "ownerId": 1,
+      "name": "shop-name-1",
+      "address": "aroil",
+      "city": "rajshahi",
+      "phone": "01745181794",
+      "description": "about shop",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.3795,
+      "lng": 88.6092,
+      "createdAt": "2026-11-16T06:22:53.762Z"
+    },
+    {
+      "id": 190,
+      "ownerId": 189,
+      "name": "Gentleman’s Cut",
+      "address": "Dhanmondi, Dhaka",
+      "city": "Dhaka",
+      "phone": "01711000000",
+      "description": "Gentleman’s Cut – quality cuts and grooming in Dhanmondi.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 23.7806,
+      "lng": 90.4075,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 199,
+      "ownerId": 198,
+      "name": "Royal Barber Lounge",
+      "address": "Gulshan, Dhaka",
+      "city": "Dhaka",
+      "phone": "01711001111",
+      "description": "Royal Barber Lounge – quality cuts and grooming in Gulshan.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 23.8206,
+      "lng": 90.4275,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 208,
+      "ownerId": 207,
+      "name": "Urban Fade Studio",
+      "address": "Uttara, Dhaka",
+      "city": "Dhaka",
+      "phone": "01711002222",
+      "description": "Urban Fade Studio – quality cuts and grooming in Uttara.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 23.8906,
+      "lng": 90.3975,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 217,
+      "ownerId": 216,
+      "name": "Mirpur Trim House",
+      "address": "Mirpur, Dhaka",
+      "city": "Dhaka",
+      "phone": "01711003333",
+      "description": "Mirpur Trim House – quality cuts and grooming in Mirpur.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 23.8306,
+      "lng": 90.3575,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 226,
+      "ownerId": 225,
+      "name": "Port City Barbers",
+      "address": "GEC Circle, Chattogram",
+      "city": "Chattogram",
+      "phone": "01711004444",
+      "description": "Port City Barbers – quality cuts and grooming in GEC Circle.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.3569,
+      "lng": 91.7832,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 235,
+      "ownerId": 234,
+      "name": "Sharp Edge Salon",
+      "address": "Agrabad, Chattogram",
+      "city": "Chattogram",
+      "phone": "01711005555",
+      "description": "Sharp Edge Salon – quality cuts and grooming in Agrabad.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.3269,
+      "lng": 91.8032,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 244,
+      "ownerId": 243,
+      "name": "Hill View Cuts",
+      "address": "Khulshi, Chattogram",
+      "city": "Chattogram",
+      "phone": "01711006666",
+      "description": "Hill View Cuts – quality cuts and grooming in Khulshi.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.3769,
+      "lng": 91.8132,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 253,
+      "ownerId": 252,
+      "name": "Kornel Grooming",
+      "address": "Pahartali, Chattogram",
+      "city": "Chattogram",
+      "phone": "01711007777",
+      "description": "Kornel Grooming – quality cuts and grooming in Pahartali.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.4269,
+      "lng": 91.7632,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 262,
+      "ownerId": 261,
+      "name": "Silk City Salon",
+      "address": "Shaheb Bazar, Rajshahi",
+      "city": "Rajshahi",
+      "phone": "01711008888",
+      "description": "Silk City Salon – quality cuts and grooming in Shaheb Bazar.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.3745,
+      "lng": 88.6042,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 271,
+      "ownerId": 270,
+      "name": "Padma Barber Shop",
+      "address": "Uposhohor, Rajshahi",
+      "city": "Rajshahi",
+      "phone": "01711009999",
+      "description": "Padma Barber Shop – quality cuts and grooming in Uposhohor.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.4045,
+      "lng": 88.6242,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 280,
+      "ownerId": 279,
+      "name": "Rajshahi Classic Cuts",
+      "address": "Kazla, Rajshahi",
+      "city": "Rajshahi",
+      "phone": "01711011110",
+      "description": "Rajshahi Classic Cuts – quality cuts and grooming in Kazla.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.3345,
+      "lng": 88.6342,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 289,
+      "ownerId": 288,
+      "name": "Sundarban Barbers",
+      "address": "Sonadanga, Khulna",
+      "city": "Khulna",
+      "phone": "01711012221",
+      "description": "Sundarban Barbers – quality cuts and grooming in Sonadanga.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.8456,
+      "lng": 89.5403,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 298,
+      "ownerId": 297,
+      "name": "Rupsha Hair Studio",
+      "address": "Khalishpur, Khulna",
+      "city": "Khulna",
+      "phone": "01711013332",
+      "description": "Rupsha Hair Studio – quality cuts and grooming in Khalishpur.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.8856,
+      "lng": 89.5203,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 307,
+      "ownerId": 306,
+      "name": "Khulna Fade Club",
+      "address": "Daulatpur, Khulna",
+      "city": "Khulna",
+      "phone": "01711014443",
+      "description": "Khulna Fade Club – quality cuts and grooming in Daulatpur.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.9056,
+      "lng": 89.5503,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 316,
+      "ownerId": 315,
+      "name": "Tea Garden Salon",
+      "address": "Zindabazar, Sylhet",
+      "city": "Sylhet",
+      "phone": "01711015554",
+      "description": "Tea Garden Salon – quality cuts and grooming in Zindabazar.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.8949,
+      "lng": 91.8687,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 325,
+      "ownerId": 324,
+      "name": "Surma Barber Lounge",
+      "address": "Ambarkhana, Sylhet",
+      "city": "Sylhet",
+      "phone": "01711016665",
+      "description": "Surma Barber Lounge – quality cuts and grooming in Ambarkhana.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.9149,
+      "lng": 91.8787,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 334,
+      "ownerId": 333,
+      "name": "Sylhet Style Hub",
+      "address": "Subid Bazar, Sylhet",
+      "city": "Sylhet",
+      "phone": "01711017776",
+      "description": "Sylhet Style Hub – quality cuts and grooming in Subid Bazar.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 24.8649,
+      "lng": 91.8487,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 343,
+      "ownerId": 342,
+      "name": "River Town Barbers",
+      "address": "Sadar Road, Barishal",
+      "city": "Barishal",
+      "phone": "01711018887",
+      "description": "River Town Barbers – quality cuts and grooming in Sadar Road.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.701,
+      "lng": 90.3535,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 352,
+      "ownerId": 351,
+      "name": "Kirtankhola Cuts",
+      "address": "Rupatoli, Barishal",
+      "city": "Barishal",
+      "phone": "01711019998",
+      "description": "Kirtankhola Cuts – quality cuts and grooming in Rupatoli.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.731,
+      "lng": 90.3635,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    },
+    {
+      "id": 361,
+      "ownerId": 360,
+      "name": "Barishal Barber House",
+      "address": "Nathullabad, Barishal",
+      "city": "Barishal",
+      "phone": "01711021109",
+      "description": "Barishal Barber House – quality cuts and grooming in Nathullabad.",
+      "openHours": "10:00 AM - 9:00 PM",
+      "lat": 22.681,
+      "lng": 90.3935,
+      "createdAt": "2026-11-16T06:37:00.293Z"
+    }
+  ],
+  "services": [
+    {
+      "id": 191,
+      "shopId": 190,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 192,
+      "shopId": 190,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 193,
+      "shopId": 190,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 194,
+      "shopId": 190,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 200,
+      "shopId": 199,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 201,
+      "shopId": 199,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 202,
+      "shopId": 199,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 203,
+      "shopId": 199,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 209,
+      "shopId": 208,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 210,
+      "shopId": 208,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 211,
+      "shopId": 208,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 212,
+      "shopId": 208,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 218,
+      "shopId": 217,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 219,
+      "shopId": 217,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 220,
+      "shopId": 217,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 221,
+      "shopId": 217,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 227,
+      "shopId": 226,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 228,
+      "shopId": 226,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 229,
+      "shopId": 226,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 230,
+      "shopId": 226,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 236,
+      "shopId": 235,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 237,
+      "shopId": 235,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 238,
+      "shopId": 235,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 239,
+      "shopId": 235,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 245,
+      "shopId": 244,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 246,
+      "shopId": 244,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 247,
+      "shopId": 244,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 248,
+      "shopId": 244,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 254,
+      "shopId": 253,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 255,
+      "shopId": 253,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 256,
+      "shopId": 253,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 257,
+      "shopId": 253,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 263,
+      "shopId": 262,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 264,
+      "shopId": 262,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 265,
+      "shopId": 262,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 266,
+      "shopId": 262,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 272,
+      "shopId": 271,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 273,
+      "shopId": 271,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 274,
+      "shopId": 271,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 275,
+      "shopId": 271,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 281,
+      "shopId": 280,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 282,
+      "shopId": 280,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 283,
+      "shopId": 280,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 284,
+      "shopId": 280,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 290,
+      "shopId": 289,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 291,
+      "shopId": 289,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 292,
+      "shopId": 289,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 293,
+      "shopId": 289,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 299,
+      "shopId": 298,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 300,
+      "shopId": 298,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 301,
+      "shopId": 298,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 302,
+      "shopId": 298,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 308,
+      "shopId": 307,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 309,
+      "shopId": 307,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 310,
+      "shopId": 307,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 311,
+      "shopId": 307,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 317,
+      "shopId": 316,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 318,
+      "shopId": 316,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 319,
+      "shopId": 316,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 320,
+      "shopId": 316,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 326,
+      "shopId": 325,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 327,
+      "shopId": 325,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 328,
+      "shopId": 325,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 329,
+      "shopId": 325,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 335,
+      "shopId": 334,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 336,
+      "shopId": 334,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 337,
+      "shopId": 334,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 338,
+      "shopId": 334,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 344,
+      "shopId": 343,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 345,
+      "shopId": 343,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 346,
+      "shopId": 343,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 347,
+      "shopId": 343,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 353,
+      "shopId": 352,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 354,
+      "shopId": 352,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 355,
+      "shopId": 352,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 356,
+      "shopId": 352,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    },
+    {
+      "id": 362,
+      "shopId": 361,
+      "name": "Haircut",
+      "price": 300,
+      "duration": 30
+    },
+    {
+      "id": 363,
+      "shopId": 361,
+      "name": "Beard Trim",
+      "price": 150,
+      "duration": 20
+    },
+    {
+      "id": 364,
+      "shopId": 361,
+      "name": "Haircut + Beard",
+      "price": 400,
+      "duration": 45
+    },
+    {
+      "id": 365,
+      "shopId": 361,
+      "name": "Hair Wash & Style",
+      "price": 200,
+      "duration": 25
+    }
+  ],
+  "barbers": [
+    {
+      "id": 195,
+      "shopId": 190,
+      "name": "Karim"
+    },
+    {
+      "id": 196,
+      "shopId": 190,
+      "name": "Sohel"
+    },
+    {
+      "id": 197,
+      "shopId": 190,
+      "name": "Jamal"
+    },
+    {
+      "id": 204,
+      "shopId": 199,
+      "name": "Karim"
+    },
+    {
+      "id": 205,
+      "shopId": 199,
+      "name": "Sohel"
+    },
+    {
+      "id": 206,
+      "shopId": 199,
+      "name": "Jamal"
+    },
+    {
+      "id": 213,
+      "shopId": 208,
+      "name": "Karim"
+    },
+    {
+      "id": 214,
+      "shopId": 208,
+      "name": "Sohel"
+    },
+    {
+      "id": 215,
+      "shopId": 208,
+      "name": "Jamal"
+    },
+    {
+      "id": 222,
+      "shopId": 217,
+      "name": "Karim"
+    },
+    {
+      "id": 223,
+      "shopId": 217,
+      "name": "Sohel"
+    },
+    {
+      "id": 224,
+      "shopId": 217,
+      "name": "Jamal"
+    },
+    {
+      "id": 231,
+      "shopId": 226,
+      "name": "Karim"
+    },
+    {
+      "id": 232,
+      "shopId": 226,
+      "name": "Sohel"
+    },
+    {
+      "id": 233,
+      "shopId": 226,
+      "name": "Jamal"
+    },
+    {
+      "id": 240,
+      "shopId": 235,
+      "name": "Karim"
+    },
+    {
+      "id": 241,
+      "shopId": 235,
+      "name": "Sohel"
+    },
+    {
+      "id": 242,
+      "shopId": 235,
+      "name": "Jamal"
+    },
+    {
+      "id": 249,
+      "shopId": 244,
+      "name": "Karim"
+    },
+    {
+      "id": 250,
+      "shopId": 244,
+      "name": "Sohel"
+    },
+    {
+      "id": 251,
+      "shopId": 244,
+      "name": "Jamal"
+    },
+    {
+      "id": 258,
+      "shopId": 253,
+      "name": "Karim"
+    },
+    {
+      "id": 259,
+      "shopId": 253,
+      "name": "Sohel"
+    },
+    {
+      "id": 260,
+      "shopId": 253,
+      "name": "Jamal"
+    },
+    {
+      "id": 267,
+      "shopId": 262,
+      "name": "Karim"
+    },
+    {
+      "id": 268,
+      "shopId": 262,
+      "name": "Sohel"
+    },
+    {
+      "id": 269,
+      "shopId": 262,
+      "name": "Jamal"
+    },
+    {
+      "id": 276,
+      "shopId": 271,
+      "name": "Karim"
+    },
+    {
+      "id": 277,
+      "shopId": 271,
+      "name": "Sohel"
+    },
+    {
+      "id": 278,
+      "shopId": 271,
+      "name": "Jamal"
+    },
+    {
+      "id": 285,
+      "shopId": 280,
+      "name": "Karim"
+    },
+    {
+      "id": 286,
+      "shopId": 280,
+      "name": "Sohel"
+    },
+    {
+      "id": 287,
+      "shopId": 280,
+      "name": "Jamal"
+    },
+    {
+      "id": 294,
+      "shopId": 289,
+      "name": "Karim"
+    },
+    {
+      "id": 295,
+      "shopId": 289,
+      "name": "Sohel"
+    },
+    {
+      "id": 296,
+      "shopId": 289,
+      "name": "Jamal"
+    },
+    {
+      "id": 303,
+      "shopId": 298,
+      "name": "Karim"
+    },
+    {
+      "id": 304,
+      "shopId": 298,
+      "name": "Sohel"
+    },
+    {
+      "id": 305,
+      "shopId": 298,
+      "name": "Jamal"
+    },
+    {
+      "id": 312,
+      "shopId": 307,
+      "name": "Karim"
+    },
+    {
+      "id": 313,
+      "shopId": 307,
+      "name": "Sohel"
+    },
+    {
+      "id": 314,
+      "shopId": 307,
+      "name": "Jamal"
+    },
+    {
+      "id": 321,
+      "shopId": 316,
+      "name": "Karim"
+    },
+    {
+      "id": 322,
+      "shopId": 316,
+      "name": "Sohel"
+    },
+    {
+      "id": 323,
+      "shopId": 316,
+      "name": "Jamal"
+    },
+    {
+      "id": 330,
+      "shopId": 325,
+      "name": "Karim"
+    },
+    {
+      "id": 331,
+      "shopId": 325,
+      "name": "Sohel"
+    },
+    {
+      "id": 332,
+      "shopId": 325,
+      "name": "Jamal"
+    },
+    {
+      "id": 339,
+      "shopId": 334,
+      "name": "Karim"
+    },
+    {
+      "id": 340,
+      "shopId": 334,
+      "name": "Sohel"
+    },
+    {
+      "id": 341,
+      "shopId": 334,
+      "name": "Jamal"
+    },
+    {
+      "id": 348,
+      "shopId": 343,
+      "name": "Karim"
+    },
+    {
+      "id": 349,
+      "shopId": 343,
+      "name": "Sohel"
+    },
+    {
+      "id": 350,
+      "shopId": 343,
+      "name": "Jamal"
+    },
+    {
+      "id": 357,
+      "shopId": 352,
+      "name": "Karim"
+    },
+    {
+      "id": 358,
+      "shopId": 352,
+      "name": "Sohel"
+    },
+    {
+      "id": 359,
+      "shopId": 352,
+      "name": "Jamal"
+    },
+    {
+      "id": 366,
+      "shopId": 361,
+      "name": "Karim"
+    },
+    {
+      "id": 367,
+      "shopId": 361,
+      "name": "Sohel"
+    },
+    {
+      "id": 368,
+      "shopId": 361,
+      "name": "Jamal"
+    }
+  ],
+  "appointments": [],
+  "seq": 373
+}
