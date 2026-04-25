@@ -342,6 +342,36 @@
       "lat": 24.9199,
       "lng": 91.8887,
       "createdAt": "2026-11-16T06:37:00.294Z"
+    },
+    {
+      "id": 382,
+      "name": "Karim",
+      "email": "karim@gmail.com",
+      "phone": "",
+      "role": "barber",
+      "barberId": 195,
+      "password": "$2a$10$IDlcRoHGKpe4gOpU/G7pL.xBenVPGdPs6IBM0dy7LSKhB5VfNl1vO",
+      "createdAt": "2026-12-02T06:12:54.943Z"
+    },
+    {
+      "id": 383,
+      "name": "Sohel",
+      "email": "sohel@gmail.com",
+      "phone": "01745181719",
+      "role": "barber",
+      "barberId": 196,
+      "password": "$2a$10$gFWY4XuBZ.4n60w0Ig6Qzu.gSRZgDIRHIAHsA4z0x3t72Jh.WZRXu",
+      "createdAt": "2026-12-02T06:13:34.426Z"
+    },
+    {
+      "id": 384,
+      "name": "Jamal",
+      "email": "jamal@gmail.com",
+      "phone": "",
+      "role": "barber",
+      "barberId": 197,
+      "password": "$2a$10$SbBv.uIOmiMRqaLRDefILO.hV6dvwE690unQFqgfWpTSMrP7.4KFi",
+      "createdAt": "2026-12-02T06:14:10.763Z"
     }
   ],
   "shops": [
@@ -369,7 +399,35 @@
       "openHours": "10:00 AM - 9:00 PM",
       "lat": 23.7806,
       "lng": 90.4075,
-      "createdAt": "2026-11-16T06:37:00.293Z"
+      "createdAt": "2026-11-16T06:37:00.293Z",
+      "slots": [
+        "10:00",
+        "10:30",
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30",
+        "14:00",
+        "14:30",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00",
+        "18:30",
+        "19:00",
+        "19:30",
+        "20:00",
+        "20:30"
+      ],
+      "offWeekdays": [
+        5
+      ],
+      "offDates": []
     },
     {
       "id": 199,
@@ -1185,17 +1243,53 @@
     {
       "id": 195,
       "shopId": 190,
-      "name": "Karim"
+      "name": "Karim",
+      "phone": "",
+      "serviceIds": [
+        191,
+        192,
+        193,
+        194
+      ],
+      "slots": null,
+      "offWeekdays": [],
+      "offDates": [],
+      "breaks": [],
+      "userId": 382
     },
     {
       "id": 196,
       "shopId": 190,
-      "name": "Sohel"
+      "name": "Sohel",
+      "phone": "01745181719",
+      "serviceIds": [
+        191,
+        192,
+        193,
+        194
+      ],
+      "slots": null,
+      "offWeekdays": [],
+      "offDates": [],
+      "breaks": [],
+      "userId": 383
     },
     {
       "id": 197,
       "shopId": 190,
-      "name": "Jamal"
+      "name": "Jamal",
+      "phone": "",
+      "serviceIds": [
+        191,
+        192,
+        193,
+        194
+      ],
+      "slots": null,
+      "offWeekdays": [],
+      "offDates": [],
+      "breaks": [],
+      "userId": 384
     },
     {
       "id": 204,
@@ -1483,6 +1577,274 @@
       "name": "Jamal"
     }
   ],
-  "appointments": [],
-  "seq": 373
+  "appointments": [
+    {
+      "id": 374,
+      "shopId": 190,
+      "barberId": 195,
+      "customerId": 373,
+      "date": "2026-12-01",
+      "time": "18:00",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-01T10:34:22.618Z"
+    },
+    {
+      "id": 375,
+      "shopId": 190,
+      "barberId": 195,
+      "customerId": 370,
+      "date": "2026-12-01",
+      "time": "19:00",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-01T11:01:51.329Z"
+    },
+    {
+      "id": 376,
+      "shopId": 190,
+      "barberId": 195,
+      "customerId": 370,
+      "date": "2026-12-01",
+      "time": "20:00",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-01T11:02:10.320Z"
+    },
+    {
+      "id": 377,
+      "shopId": 190,
+      "barberId": 195,
+      "customerId": 370,
+      "date": "2026-12-02",
+      "time": "11:30",
+      "services": [
+        {
+          "id": 192,
+          "name": "Beard Trim",
+          "price": 150
+        }
+      ],
+      "total": 150,
+      "status": "completed",
+      "createdAt": "2026-12-01T11:02:27.960Z",
+      "completedAt": "2026-12-02T08:13:34.082Z"
+    },
+    {
+      "id": 378,
+      "shopId": 190,
+      "barberId": 195,
+      "customerId": 370,
+      "date": "2026-12-02",
+      "time": "12:30",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "completed",
+      "createdAt": "2026-12-01T11:02:50.800Z",
+      "completedAt": "2026-12-02T08:13:40.271Z"
+    },
+    {
+      "id": 379,
+      "shopId": 190,
+      "barberId": 196,
+      "customerId": 370,
+      "date": "2026-12-02",
+      "time": "12:00",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "completed",
+      "createdAt": "2026-12-01T11:02:59.056Z",
+      "completedAt": "2026-12-02T08:13:50.888Z"
+    },
+    {
+      "id": 380,
+      "shopId": 190,
+      "barberId": 197,
+      "customerId": 369,
+      "date": "2026-12-01",
+      "time": "20:00",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-01T12:01:58.873Z"
+    },
+    {
+      "id": 381,
+      "shopId": 190,
+      "barberId": 196,
+      "customerId": 369,
+      "date": "2026-12-01",
+      "time": "20:30",
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-01T12:02:06.940Z"
+    },
+    {
+      "id": 385,
+      "shopId": 190,
+      "barberId": 195,
+      "customerId": 369,
+      "date": "2026-12-02",
+      "time": "20:30",
+      "duration": 30,
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-02T11:51:43.173Z"
+    },
+    {
+      "id": 388,
+      "shopId": 190,
+      "barberId": 197,
+      "customerId": 369,
+      "date": "2026-12-03",
+      "time": "12:00",
+      "duration": 30,
+      "services": [
+        {
+          "id": 191,
+          "name": "Haircut",
+          "price": 300
+        }
+      ],
+      "total": 300,
+      "status": "booked",
+      "createdAt": "2026-12-02T11:52:09.200Z"
+    },
+    {
+      "id": 391,
+      "shopId": 190,
+      "barberId": 196,
+      "customerId": 369,
+      "date": "2026-12-06",
+      "time": "11:30",
+      "duration": 45,
+      "services": [
+        {
+          "id": 193,
+          "name": "Haircut + Beard",
+          "price": 400
+        }
+      ],
+      "total": 400,
+      "status": "booked",
+      "createdAt": "2026-12-02T11:52:25.638Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 386,
+      "userId": 382,
+      "type": "booking",
+      "title": "New booking",
+      "body": "customer-1 booked Karim on 2026-12-02 at 20:30 · Haircut · ৳300",
+      "bookingId": 385,
+      "read": true,
+      "createdAt": "2026-12-02T11:51:43.173Z"
+    },
+    {
+      "id": 387,
+      "userId": 189,
+      "type": "booking",
+      "title": "New booking",
+      "body": "customer-1 booked Karim on 2026-12-02 at 20:30 · Haircut · ৳300",
+      "bookingId": 385,
+      "read": false,
+      "createdAt": "2026-12-02T11:51:43.173Z"
+    },
+    {
+      "id": 389,
+      "userId": 384,
+      "type": "booking",
+      "title": "New booking",
+      "body": "customer-1 booked Jamal on 2026-12-03 at 12:00 · Haircut · ৳300",
+      "bookingId": 388,
+      "read": false,
+      "createdAt": "2026-12-02T11:52:09.200Z"
+    },
+    {
+      "id": 390,
+      "userId": 189,
+      "type": "booking",
+      "title": "New booking",
+      "body": "customer-1 booked Jamal on 2026-12-03 at 12:00 · Haircut · ৳300",
+      "bookingId": 388,
+      "read": false,
+      "createdAt": "2026-12-02T11:52:09.200Z"
+    },
+    {
+      "id": 392,
+      "userId": 383,
+      "type": "booking",
+      "title": "New booking",
+      "body": "customer-1 booked Sohel on 2026-12-06 at 11:30 · Haircut + Beard · ৳400",
+      "bookingId": 391,
+      "read": true,
+      "createdAt": "2026-12-02T11:52:25.638Z"
+    },
+    {
+      "id": 393,
+      "userId": 189,
+      "type": "booking",
+      "title": "New booking",
+      "body": "customer-1 booked Sohel on 2026-12-06 at 11:30 · Haircut + Beard · ৳400",
+      "bookingId": 391,
+      "read": false,
+      "createdAt": "2026-12-02T11:52:25.639Z"
+    }
+  ],
+  "reviews": [],
+  "seq": 393
 }
