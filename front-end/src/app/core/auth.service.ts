@@ -12,7 +12,7 @@ export class AuthService {
   get user(): User | null { try { return JSON.parse(localStorage.getItem('bf_user') || 'null'); } catch { return null; } }
   get loggedIn(): boolean { return !!this.token && !!this.user; }
 
-  home(u: User | null = this.user): string { return u?.role === 'owner' ? '/owner' : '/customer'; }
+  home(u: User | null = this.user): string { return u?.role === 'owner' ? '/owner' : u?.role === 'barber' ? '/barber' : '/customer'; }
 
   login(body: { email: string; password: string }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>('/api/auth/login', body).pipe(tap((r) => this.save(r)));
