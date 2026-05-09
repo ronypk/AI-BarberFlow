@@ -1,0 +1,63 @@
+<div class="wrap wide">
+  <h1 class="title">Hello, {{ auth.user?.name }} 👋</h1>
+  <p class="muted">Barber shops nearest to you{{ auth.user?.city ? ' (' + auth.user?.address + ')' : '' }}.</p>
+
+  <div class="row">
+    <input [(ngModel)]="q" (ngModelChange)="load()" placeholder="Search by shop name, city or area">
+    <button class="btn" (click)="nearMe()">{{ pos ? '📍 Using current location' : '📍 Use current location' }}</button>
+  </div>
+
+  <div class="layout">
+    <!-- col-8: shops -->
+    <section class="main">
+      <div class="grid">
+        <a class="card shop" *ngFor="let s of shops; let i = index" [routerLink]="['/shop', s.id]">
+          <h3>{{ s.name }}<span class="badge" *ngIf="i === 0 && s.distanceKm !== null && !q">Nearest</span></h3>
+          <div class="muted">{{ s.address }}, {{ s.city }}</div>
+          <span class="pill">🕘 {{ s.openHours }}</span>
+          <span class="pill" *ngIf="s.distanceKm !== null">📍 {{ s.distanceKm }} km away</span>
+        </a>
+      </div>
+      <p class="muted" *ngIf="loaded && !shops.length">No shops found.</p>
+    </section>
+
+    <!-- col-4: barbers of the nearest shops -->
+    <aside class="side card">
+      <div class="side-head">
+        <h3>Barbers near you</h3>
+        <label class="toggle"><input type="checkbox" [(ngModel)]="freeOnly"> Free today</label>
+      </div>
+      <div class="b-search">
+        <input [(ngModel)]="bq" (ngModelChange)="searchBarbers()" placeholder="🔍 Search barber, shop or service" aria-label="Search barbers">
+        <button type="button" class="clear" *ngIf="bq" (click)="bq = ''; searchBarbers()" aria-label="Clear search">×</button>
+      </div>
+      <p class="muted small" *ngIf="!bq.trim()">From the {{ shopCount }} nearest shop{{ shopCount === 1 ? '' : 's' }}. Pick a barber to book.</p>
+      <p class="muted small" *ngIf="bq.trim()">{{ searching ? 'Searching…' : results.length + ' match' + (results.length === 1 ? '' : 'es') + ', nearest first.' }}</p>
+
+      <div class="b-list">
+        <a class="b-item" *ngFor="let b of visibleBarbers" [class.dim]="b.status === 'off' || b.status === 'full'"
+           [routerLink]="['/shop', b.shopId]" [queryParams]="{ barber: b.id }" [title]="'Book with ' + b.name + ' at ' + b.shopName">
+          <span class="avatar">{{ initials(b.name) }}</span>
+          <span class="b-body">
+            <span class="b-top">
+              <b>{{ b.name }}</b>
+              <span class="rt" *ngIf="b.rating">★ {{ b.rating }}<small class="muted"> ({{ b.reviewCount }})</small></span>
+              <span class="spacer"></span>
+              <span class="st" [ngClass]="'st-' + b.status">{{ statusText(b) }}</span>
+            </span>
+            <span class="muted small">{{ b.shopName }}<ng-container *ngIf="b.distanceKm !== null"> · {{ b.distanceKm }} km</ng-container></span>
+            <span class="small b-meta">
+              <span *ngIf="b.nextFree && b.status !== 'off'">🕘 Next free {{ b.nextFree | time12 }}</span>
+              <span *ngIf="b.note && b.status !== 'available'">{{ b.note }}</span>
+              <span *ngIf="b.fromPrice !== null" class="muted">from ৳{{ b.fromPrice }}</span>
+            </span>
+          </span>
+          <span class="b-go">Book →</span>
+        </a>
+        <p class="muted small" *ngIf="loaded && !visibleBarbers.length && !searching">
+          {{ bq.trim() ? 'No barber matches “' + bq.trim() + '”.' : freeOnly ? 'No barber nearby has free time left today.' : 'No barbers listed nearby yet.' }}
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>
