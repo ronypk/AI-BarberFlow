@@ -1,0 +1,203 @@
+<div class="wrap">
+  <p class="err" *ngIf="error">{{ error }}</p>
+  <p class="muted" *ngIf="!p && !error">Loading your panel…</p>
+
+  <ng-container *ngIf="p as x">
+    <!-- Header -->
+    <div class="head">
+      <span class="avatar big">{{ initials(x.barber.name) }}</span>
+      <div class="head-text">
+        <p class="muted hello">{{ greeting() }} 👋 · {{ today | date: 'EEEE, d MMMM' }}</p>
+        <h1 class="title">{{ x.barber.name }}</h1>
+        <p class="muted">{{ x.shop.name }} · {{ x.shop.address }}</p>
+        <p class="rating-line" *ngIf="x.stats.rating; else noRev">
+          <app-stars [value]="x.stats.rating" size="sm"></app-stars> <b>{{ x.stats.rating }}</b>
+          <span class="muted small">from {{ x.stats.reviewCount }} review{{ x.stats.reviewCount === 1 ? '' : 's' }}</span>
+        </p>
+        <ng-template #noRev><p class="muted small">No reviews yet</p></ng-template>
+      </div>
+
+      <!-- Work status / break now -->
+      <div class="status-box" [class.off]="x.barber.offToday" [class.brk]="x.barber.breakUntil">
+        <ng-container *ngIf="x.barber.offToday; else working">
+          <b>🏖 Off today</b>
+          <span class="muted small">{{ x.barber.offToday }}</span>
+        </ng-container>
+        <ng-template #working>
+          <ng-container *ngIf="x.barber.breakUntil; else onDuty">
+            <b>⏸ On break until {{ x.barber.breakUntil | time12 }}</b>
+            <span class="muted small">Customers can't book you during the break.</span>
+            <button type="button" class="btn" (click)="takeBreak(0)" [disabled]="breakBusy">I'm back</button>
+          </ng-container>
+          <ng-template #onDuty>
+            <b>🟢 Working</b>
+            <span class="muted small">Take a break — new bookings pause:</span>
+            <div class="brk-btns">
+              <button type="button" class="btn ghost" *ngFor="let m of [15, 30, 60]" (click)="takeBreak(m)" [disabled]="breakBusy">{{ m }} min</button>
+            </div>
+          </ng-template>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="notice" *ngIf="notice">{{ notice }}</div>
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <button type="button" class="kpi" (click)="go('today')">
+        <span class="kpi-label">Today</span><b>{{ x.stats.today }}</b>
+        <span class="kpi-sub">{{ x.stats.todayLeft }} still to come</span>
+      </button>
+      <button type="button" class="kpi" (click)="go('upcoming')">
+        <span class="kpi-label">Upcoming</span><b>{{ x.stats.upcoming }}</b>
+        <span class="kpi-sub">after today</span>
+      </button>
+      <button type="button" class="kpi" (click)="go('completed')">
+        <span class="kpi-label">Completed</span><b>{{ x.stats.completed }}</b>
+        <span class="kpi-sub">all time</span>
+      </button>
+      <div class="kpi">
+        <span class="kpi-label">Earned</span><b class="money">৳{{ x.stats.earnedToday | number }}</b>
+        <span class="kpi-sub">today · ৳{{ x.stats.earnedMonth | number }} this month</span>
+      </div>
+    </div>
+
+    <!-- Now / next -->
+    <div class="now-next" *ngIf="current || next">
+      <div class="nn now" *ngIf="current as c">
+        <span class="nn-label">In the chair now</span>
+        <b>{{ c.customer.name }}</b>
+        <span class="muted small">{{ c.time | time12 }}–{{ c.endTime | time12 }} · {{ c.services.join(', ') }}</span>
+      </div>
+      <div class="nn" *ngIf="next as n">
+        <span class="nn-label">Next up</span>
+        <b>{{ n.customer.name }} · {{ n.time | time12 }}</b>
+        <span class="muted small">{{ n.services.join(', ') }} · {{ n.duration }} min<ng-container *ngIf="n.customer.phone"> · 📞 {{ n.customer.phone }}</ng-container></span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <nav class="tabs-nav">
+      <button type="button" [class.on]="tab === 'today'" (click)="go('today')">Today <span class="count hot" *ngIf="x.todayList.length">{{ x.todayList.length }}</span></button>
+      <button type="button" [class.on]="tab === 'upcoming'" (click)="go('upcoming')">Upcoming <span class="count" *ngIf="x.upcoming.length">{{ x.upcoming.length }}</span></button>
+      <button type="button" [class.on]="tab === 'completed'" (click)="go('completed')">Completed <span class="count" *ngIf="x.stats.completed">{{ x.stats.completed }}</span></button>
+      <button type="button" [class.on]="tab === 'reviews'" (click)="go('reviews')">Reviews <span class="count" *ngIf="x.stats.reviewCount">{{ x.stats.reviewCount }}</span></button>
+      <button type="button" [class.on]="tab === 'availability'" (click)="go('availability')">My breaks &amp; leave</button>
+    </nav>
+
+    <!-- Today -->
+    <ng-container *ngIf="tab === 'today'">
+      <ng-container *ngFor="let a of x.todayList">
+        <ng-container *ngTemplateOutlet="apptTpl; context: { $implicit: a, actions: true }"></ng-container>
+      </ng-container>
+      <div class="card muted empty" *ngIf="!x.todayList.length">No appointments today{{ x.barber.offToday ? ' — enjoy your day off!' : ' yet.' }}</div>
+    </ng-container>
+
+    <!-- Upcoming -->
+    <ng-container *ngIf="tab === 'upcoming'">
+      <section *ngFor="let g of upcomingGroups">
+        <h3 class="day-head">{{ g.date | date: 'EEEE, d MMMM' }} <span class="muted">· {{ g.list.length }} booking(s)</span></h3>
+        <ng-container *ngFor="let a of g.list">
+          <ng-container *ngTemplateOutlet="apptTpl; context: { $implicit: a, actions: false }"></ng-container>
+        </ng-container>
+      </section>
+      <div class="card muted empty" *ngIf="!x.upcoming.length">No upcoming bookings yet.</div>
+    </ng-container>
+
+    <!-- Completed -->
+    <ng-container *ngIf="tab === 'completed'">
+      <input class="search" [(ngModel)]="q" placeholder="Search customer, phone or service">
+      <ng-container *ngFor="let a of completedFiltered">
+        <ng-container *ngTemplateOutlet="apptTpl; context: { $implicit: a, actions: false, showDate: true }"></ng-container>
+      </ng-container>
+      <div class="card muted empty" *ngIf="!completedFiltered.length">{{ q ? 'No match.' : 'No completed appointments yet.' }}</div>
+    </ng-container>
+
+    <!-- Reviews -->
+    <ng-container *ngIf="tab === 'reviews'">
+      <div class="card rev" *ngFor="let r of x.reviews">
+        <div class="rev-head">
+          <app-stars [value]="r.rating" size="sm"></app-stars>
+          <b>{{ r.customerName }}</b>
+          <span class="muted small">{{ r.createdAt | date: 'd MMM y' }}</span>
+        </div>
+        <p *ngIf="r.comment">“{{ r.comment }}”</p>
+      </div>
+      <div class="card muted empty" *ngIf="!x.reviews?.length">No reviews yet. Customers can rate you after a completed visit.</div>
+    </ng-container>
+
+    <!-- Availability -->
+    <ng-container *ngIf="tab === 'availability'">
+      <div class="card avail">
+        <h3>Daily breaks</h3>
+        <p class="muted small">Every working day. Customers can't book a time inside a break.</p>
+        <app-breaks-editor [(breaks)]="breaks"></app-breaks-editor>
+
+        <h3>Leave (days off)</h3>
+        <p class="muted small">
+          Weekly off: <b>{{ weeklyOff || 'none' }}</b> (set by the shop owner).
+          Add dates you'll be on leave — you can't add a date that already has bookings.
+        </p>
+        <div class="inline">
+          <input type="date" [min]="today" [(ngModel)]="newLeave" aria-label="Leave date">
+          <button type="button" class="btn ghost" (click)="addLeave()" [disabled]="!newLeave">Add leave</button>
+        </div>
+        <div class="chips">
+          <span class="chip" *ngFor="let d of upcomingLeave">
+            🏖 {{ d | date: 'EEE, d MMM y' }}
+            <button type="button" (click)="removeLeave(d)" [attr.aria-label]="'Remove ' + d">×</button>
+          </span>
+          <span class="muted small" *ngIf="!upcomingLeave.length">No upcoming leave.</span>
+        </div>
+
+        <div class="err">{{ availError }}</div>
+        <div class="actions">
+          <button type="button" class="btn ghost" (click)="resetAvailability()" [disabled]="!dirty || saving">Undo changes</button>
+          <button type="button" class="btn" (click)="saveAvailability()" [disabled]="!dirty || saving">{{ saving ? 'Saving…' : 'Save' }}</button>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>
+
+<!-- One appointment with its customer -->
+<ng-template #apptTpl let-a let-actions="actions" let-showDate="showDate">
+  <div class="card appt" [ngClass]="'st-' + a.status" [class.open]="openId === a.id">
+    <div class="appt-main" (click)="toggle(a)" role="button" tabindex="0" (keydown.enter)="toggle(a)">
+      <div class="when">
+        <b>{{ a.time | time12 }}</b>
+        <small class="muted">{{ showDate ? (a.date | date: 'd MMM y') : 'to ' + (a.endTime | time12) }}</small>
+      </div>
+      <span class="avatar">{{ initials(a.customer.name) }}</span>
+      <div class="who">
+        <b>{{ a.customer.name }}</b>
+        <span class="muted small">{{ a.services.join(', ') }} · {{ a.duration }} min</span>
+      </div>
+      <div class="amt">৳{{ a.total }}</div>
+      <span class="status" [ngClass]="'s-' + a.status" [class.await]="a.status === 'booked' && a.started">{{ statusLabel(a) }}</span>
+      <span class="chev">{{ openId === a.id ? '▴' : '▾' }}</span>
+    </div>
+
+    <!-- Customer details -->
+    <div class="cust" *ngIf="openId === a.id">
+      <div class="cust-grid">
+        <div><span class="lbl">Phone</span><a *ngIf="a.customer.phone" [href]="'tel:' + a.customer.phone">📞 {{ a.customer.phone }}</a><span *ngIf="!a.customer.phone">—</span></div>
+        <div><span class="lbl">Email</span><a *ngIf="a.customer.email" [href]="'mailto:' + a.customer.email">{{ a.customer.email }}</a><span *ngIf="!a.customer.email">—</span></div>
+        <div><span class="lbl">Address</span>{{ a.customer.address || '—' }}</div>
+        <div><span class="lbl">Customer since</span>{{ a.customer.memberSince ? (a.customer.memberSince | date: 'MMM y') : '—' }}</div>
+        <div><span class="lbl">Visits with you</span>{{ a.customer.visitsWithYou }}<span class="muted small" *ngIf="a.customer.lastVisit"> · last {{ a.customer.lastVisit | date: 'd MMM' }}</span></div>
+        <div><span class="lbl">Visits at shop</span>{{ a.customer.visitsAtShop }}<span class="warn small" *ngIf="a.customer.noShows"> · {{ a.customer.noShows }} no-show(s)</span></div>
+      </div>
+      <div class="tag-new" *ngIf="!a.customer.visitsAtShop">✨ First visit at this shop</div>
+    </div>
+
+    <div class="appt-actions" *ngIf="actions && a.started && a.status !== 'cancelled'">
+      <ng-container *ngIf="a.status === 'booked'">
+        <button type="button" class="btn small-btn" (click)="setStatus(a, 'completed')" [disabled]="busyId === a.id">✓ Completed</button>
+        <button type="button" class="btn ghost small-btn" (click)="setStatus(a, 'no_show')" [disabled]="busyId === a.id">No-show</button>
+      </ng-container>
+      <button type="button" class="btn ghost small-btn" *ngIf="a.status !== 'booked'" (click)="setStatus(a, 'booked')" [disabled]="busyId === a.id">Undo</button>
+      <span class="err" *ngIf="rowError?.id === a.id">{{ rowError?.msg }}</span>
+    </div>
+  </div>
+</ng-template>
