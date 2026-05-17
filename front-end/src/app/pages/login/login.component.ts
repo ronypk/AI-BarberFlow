@@ -5,18 +5,8 @@ import { errMsg } from '../../core/guards';
 
 @Component({
   selector: 'app-login',
-  template: `
-    <div class="auth card">
-      <h2 style="margin-top:0">Log in</h2>
-      <form (ngSubmit)="submit()">
-        <label>Email</label><input name="email" type="email" [(ngModel)]="email" required>
-        <label>Password</label><input name="password" type="password" [(ngModel)]="password" required>
-        <div class="err">{{ error }}</div>
-        <button class="btn" style="width:100%;margin-top:8px" [disabled]="busy">Log in</button>
-      </form>
-      <p class="muted">New here? <a routerLink="/signup" [queryParams]="{ role: 'customer' }">Customer sign up</a> ·
-        <a routerLink="/signup" [queryParams]="{ role: 'owner' }">Shop sign up</a></p>
-    </div>`,
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
   email = ''; password = ''; error = ''; busy = false;
