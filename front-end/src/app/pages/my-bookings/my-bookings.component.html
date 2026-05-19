@@ -1,0 +1,148 @@
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 class="title">My bookings</h1>
+      <p class="muted">Change or cancel any booking up to 24 hours before the appointment.</p>
+    </div>
+    <a class="btn" routerLink="/customer">+ New booking</a>
+  </div>
+
+  <div class="notice" *ngIf="notice">✅ {{ notice }}</div>
+  <p class="err" *ngIf="error">{{ error }}</p>
+  <p class="muted" *ngIf="!loaded">Loading…</p>
+
+  <!-- Upcoming -->
+  <h2>Upcoming</h2>
+  <div class="empty card" *ngIf="loaded && !upcoming.length">
+    <p>You have no upcoming appointments.</p>
+    <a routerLink="/customer">Find a barber shop →</a>
+  </div>
+
+  <div class="card booking" *ngFor="let b of upcoming" [class.active]="editingId === b.id">
+    <div class="row-main">
+      <div class="date-box">
+        <span class="mon">{{ b.date | date: 'MMM' }}</span>
+        <b>{{ b.date | date: 'd' }}</b>
+        <span class="dow">{{ b.date | date: 'EEE' }}</span>
+      </div>
+
+      <div class="info">
+        <div class="when">{{ b.time | time12 }} <span class="muted">with</span> {{ b.barberName }}</div>
+        <a class="shop" [routerLink]="['/shop', b.shopId]">{{ b.shopName }}</a>
+        <div class="muted small">{{ b.shopAddress }}</div>
+        <div class="tags">
+          <span class="pill" *ngFor="let s of b.services">{{ s.name }} · ৳{{ s.price }}</span>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="amount">৳{{ b.total }}</div>
+        <ng-container *ngIf="b.canModify; else locked">
+          <div class="actions" *ngIf="editingId !== b.id && confirmCancelId !== b.id">
+            <button type="button" class="btn ghost" (click)="startEdit(b)">Change</button>
+            <button type="button" class="btn ghost danger" (click)="askCancel(b)">Cancel</button>
+          </div>
+          <div class="muted small">Changes allowed until {{ b.changeDeadline | date: 'd MMM, h:mm a' }}</div>
+        </ng-container>
+        <ng-template #locked>
+          <div class="locked">🔒 Less than 24h away — can't be changed</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Cancel confirmation -->
+    <div class="panel cancel-panel" *ngIf="confirmCancelId === b.id">
+      <p>Cancel your {{ b.time | time12 }} appointment on {{ b.date | date: 'EEE, d MMM' }} with {{ b.barberName }}?</p>
+      <div class="err" *ngIf="cancelError">{{ cancelError }}</div>
+      <div class="panel-actions">
+        <button type="button" class="btn ghost" (click)="closeAll()" [disabled]="cancelBusy">Keep booking</button>
+        <button type="button" class="btn danger-solid" (click)="doCancel(b)" [disabled]="cancelBusy">
+          {{ cancelBusy ? 'Cancelling…' : 'Yes, cancel' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Change editor -->
+    <div class="panel" *ngIf="editingId === b.id && ed as e">
+      <h3>Change booking</h3>
+
+      <label>Barber</label>
+      <div class="chips">
+        <button type="button" class="chip" *ngFor="let br of e.barbers" [class.on]="e.barberId === br.id" (click)="setBarber(br.id)">
+          ✂ {{ br.name }}
+        </button>
+        <span class="muted small" *ngIf="!e.barbers.length">Loading barbers…</span>
+      </div>
+
+      <label>Date</label>
+      <div class="chips">
+        <button type="button" class="chip" *ngFor="let dd of days" [class.on]="e.date === dd.value"
+                [class.closed]="dayState(dd.value)" [disabled]="dayState(dd.value)" (click)="setDate(dd.value)">
+          {{ dd.label }} <small>{{ dayState(dd.value) === 'closed' ? 'Closed' : dayState(dd.value) === 'off' ? 'Off' : dd.sub }}</small>
+        </button>
+        <input type="date" class="date-input" [class.on]="!isQuickDay(e.date)" [min]="today" [ngModel]="e.date" (ngModelChange)="setDate($event)">
+      </div>
+
+      <label>Time</label>
+      <app-slot-picker [shopId]="b.shopId" [barberId]="e.barberId" [date]="e.date" [exclude]="b.id"
+                       [selected]="e.time" (selectedChange)="e.time = $event"></app-slot-picker>
+
+      <div class="err">{{ e.error }}</div>
+      <div class="panel-actions">
+        <button type="button" class="btn ghost" (click)="closeAll()" [disabled]="e.busy">Discard</button>
+        <button type="button" class="btn" (click)="saveEdit(b)" [disabled]="!e.time || e.busy || unchanged(b)">
+          {{ e.busy ? 'Saving…' : 'Save changes' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <ng-container *ngIf="past.length">
+    <h2>Past &amp; cancelled</h2>
+    <div class="card history">
+      <table>
+        <thead><tr><th>Date</th><th>Shop</th><th>Barber</th><th>Services</th><th>Total</th><th>Status</th><th>Your rating</th></tr></thead>
+        <tbody>
+          <ng-container *ngFor="let b of past">
+            <tr>
+              <td>{{ b.date | date: 'd MMM y' }}, {{ b.time | time12 }}</td>
+              <td>{{ b.shopName }}</td>
+              <td>{{ b.barberName }}</td>
+              <td>{{ b.services.length }}</td>
+              <td>৳{{ b.total }}</td>
+              <td><span class="status" [ngClass]="'st-' + b.status">{{ statusLabel(b) }}</span></td>
+              <td class="rate-cell">
+                <ng-container *ngIf="b.canReview; else noRate">
+                  <ng-container *ngIf="b.review as r; else rateBtn">
+                    <app-stars [value]="r.rating" size="sm"></app-stars>
+                    <button type="button" class="link" (click)="startReview(b)" *ngIf="reviewingId !== b.id">Edit</button>
+                  </ng-container>
+                  <ng-template #rateBtn>
+                    <button type="button" class="btn rate-btn" (click)="startReview(b)" *ngIf="reviewingId !== b.id">⭐ Rate {{ b.barberName }}</button>
+                  </ng-template>
+                </ng-container>
+                <ng-template #noRate><span class="muted">—</span></ng-template>
+              </td>
+            </tr>
+            <tr *ngIf="reviewingId === b.id" class="review-row">
+              <td colspan="7">
+                <div class="review-box">
+                  <b>How was your visit with {{ b.barberName }}?</b>
+                  <app-stars [value]="rv.rating" [editable]="true" (valueChange)="rv.rating = $event"></app-stars>
+                  <span class="muted small">{{ ratingWords[rv.rating] }}</span>
+                  <textarea rows="2" maxlength="500" [(ngModel)]="rv.comment" placeholder="Tell others about your haircut (optional)"></textarea>
+                  <div class="err" *ngIf="rv.error">{{ rv.error }}</div>
+                  <div class="panel-actions">
+                    <button type="button" class="btn ghost" (click)="reviewingId = null" [disabled]="rv.busy">Cancel</button>
+                    <button type="button" class="btn" (click)="sendReview(b)" [disabled]="!rv.rating || rv.busy">{{ rv.busy ? 'Saving…' : 'Submit review' }}</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</div>
