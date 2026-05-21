@@ -1,0 +1,75 @@
+<div class="bar">
+  <p class="muted">Each service has a name, photo, description, time and price. Customers see these when booking.</p>
+  <button type="button" class="btn" (click)="startAdd()" [disabled]="editingId !== null">+ Add service</button>
+</div>
+<div class="notice" *ngIf="notice">✅ {{ notice }}</div>
+
+<ng-container *ngIf="editingId === 0"><ng-container *ngTemplateOutlet="editor; context: { title: 'New service' }"></ng-container></ng-container>
+
+<div class="svc-grid">
+  <ng-container *ngFor="let s of setup.services">
+    <ng-container *ngIf="editingId === s.id; else cardTpl">
+      <ng-container *ngTemplateOutlet="editor; context: { title: 'Edit ' + s.name }"></ng-container>
+    </ng-container>
+    <ng-template #cardTpl>
+      <div class="card svc">
+        <div class="photo" [style.background-image]="s.image ? 'url(' + s.image + ')' : null">
+          <span *ngIf="!s.image">✂️</span>
+        </div>
+        <div class="svc-body">
+          <h3>{{ s.name }}</h3>
+          <p class="muted desc">{{ s.description || 'No description yet.' }}</p>
+          <div class="facts">
+            <span class="pill">🕘 {{ s.duration }} min</span>
+            <b class="price">৳{{ s.price }}</b>
+          </div>
+          <div class="muted small">Offered by {{ usedBy(s) }} of {{ setup.barbers.length }} employees</div>
+          <div class="acts" *ngIf="confirmDeleteId !== s.id">
+            <button type="button" class="btn ghost sm" (click)="startEdit(s)" [disabled]="editingId !== null">Edit</button>
+            <button type="button" class="btn ghost sm danger" (click)="clear(); confirmDeleteId = s.id" [disabled]="editingId !== null">Delete</button>
+          </div>
+          <div class="acts" *ngIf="confirmDeleteId === s.id">
+            <span class="small">Delete {{ s.name }}?</span>
+            <button type="button" class="btn ghost sm" (click)="confirmDeleteId = null" [disabled]="busy">No</button>
+            <button type="button" class="btn sm danger-solid" (click)="remove(s)" [disabled]="busy">Yes, delete</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>
+<div class="card muted" *ngIf="!setup.services.length && editingId !== 0">No services yet. Add your first one.</div>
+<div class="err" *ngIf="editingId === null">{{ error }}</div>
+
+<ng-template #editor let-title="title">
+  <div class="card editor">
+    <h3>{{ title }}</h3>
+    <div class="ed-grid">
+      <div class="ed-photo">
+        <div class="photo big" [style.background-image]="form.image ? 'url(' + form.image + ')' : null">
+          <span *ngIf="!form.image">{{ imgBusy ? '…' : '📷' }}</span>
+        </div>
+        <label class="btn ghost sm file-btn">
+          {{ form.image ? 'Change photo' : 'Upload photo' }}
+          <input type="file" accept="image/*" (change)="onFile($event)">
+        </label>
+        <button type="button" class="link" *ngIf="form.image" (click)="form.image = ''">Remove photo</button>
+      </div>
+      <div>
+        <label>Service name</label>
+        <input [(ngModel)]="form.name" placeholder="e.g. Kids haircut">
+        <label>Description</label>
+        <textarea rows="3" maxlength="300" [(ngModel)]="form.description" placeholder="What's included, e.g. wash, cut and styling"></textarea>
+        <div class="two">
+          <div><label>Time (minutes)</label><input type="number" min="5" max="480" step="5" [(ngModel)]="form.duration"></div>
+          <div><label>Price (৳)</label><input type="number" min="0" [(ngModel)]="form.price"></div>
+        </div>
+      </div>
+    </div>
+    <div class="err">{{ error }}</div>
+    <div class="ed-actions">
+      <button type="button" class="btn ghost" (click)="clear()" [disabled]="busy">Cancel</button>
+      <button type="button" class="btn" (click)="save()" [disabled]="busy || imgBusy">{{ busy ? 'Saving…' : 'Save service' }}</button>
+    </div>
+  </div>
+</ng-template>

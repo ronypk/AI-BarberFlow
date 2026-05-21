@@ -1,0 +1,127 @@
+<div class="wrap" *ngIf="d as x">
+  <div class="page-head">
+    <div>
+      <p class="muted hello">{{ greeting() }} 👋 · {{ today | date: 'EEEE, d MMMM' }}</p>
+      <h1 class="title">{{ x.shop.name }}</h1>
+      <p class="muted">{{ x.shop.address }}, {{ x.shop.city }}</p>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button type="button" *ngFor="let t of tabs" [class.on]="tab === t.id" (click)="go(t.id)">
+      {{ t.label }}
+      <span class="count hot" *ngIf="t.id === 'board' && x.stats.today.appointments">{{ x.stats.today.appointments }}</span>
+      <span class="count" *ngIf="t.id === 'employees' && setup">{{ setup.barbers.length }}</span>
+      <span class="count" *ngIf="t.id === 'services' && setup">{{ setup.services.length }}</span>
+    </button>
+  </nav>
+
+  <!-- ================= Overview ================= -->
+  <ng-container *ngIf="tab === 'overview'">
+    <div class="kpis">
+      <button type="button" class="kpi hero" (click)="go('board')" title="Open today's staff schedule">
+        <span class="kpi-label">Today's appointments</span>
+        <b>{{ x.stats.today.appointments }}</b>
+        <span class="kpi-sub">{{ x.stats.today.completed }} completed · {{ x.stats.today.remaining }} still to come</span>
+        <span class="kpi-link">View staff schedule →</span>
+      </button>
+      <div class="kpi">
+        <span class="kpi-label">Today's revenue</span>
+        <b class="money">৳{{ x.stats.today.revenue | number }}</b>
+        <span class="kpi-sub">expected, pay at shop</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Next 7 days</span>
+        <b>{{ x.stats.next7 }}</b>
+        <span class="kpi-sub">bookings ahead</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Customers</span>
+        <b>{{ x.stats.customers }}</b>
+        <span class="kpi-sub">{{ x.stats.appointments }} bookings all time</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Team</span>
+        <b>{{ x.stats.employees }}</b>
+        <span class="kpi-sub">{{ x.stats.services }} services offered</span>
+      </div>
+    </div>
+
+    <div class="cols">
+      <!-- Up next -->
+      <section class="card next">
+        <div class="sec-head"><h3>Up next today</h3><button type="button" class="link" (click)="go('board')">Schedule →</button></div>
+        <div class="next-item" *ngFor="let b of upNext()">
+          <div class="next-time">{{ b.time | time12 }}</div>
+          <div class="next-info">
+            <b>{{ b.customer }}</b>
+            <span class="muted">{{ b.services.join(', ') }} · with {{ b.barber }}</span>
+          </div>
+          <div class="next-amt">৳{{ b.total }}</div>
+        </div>
+        <p class="muted empty" *ngIf="!upNext().length">No more appointments today. 🎉</p>
+      </section>
+
+      <!-- Bookings -->
+      <section class="card bookings">
+        <div class="sec-head">
+          <h3>Bookings</h3>
+          <input class="search" [(ngModel)]="bq" placeholder="Search customer, barber, service">
+        </div>
+        <div class="filters">
+          <button type="button" *ngFor="let f of filters" [class.on]="filter === f.id" (click)="filter = f.id">{{ f.label }}</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>When</th><th>Customer</th><th>Barber</th><th>Services</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let b of filteredBookings()">
+                <td class="nowrap"><b>{{ b.time | time12 }}</b><br><small class="muted">{{ b.date | date: 'EEE, d MMM' }}</small></td>
+                <td>{{ b.customer }}<br><small class="muted">{{ b.customerPhone }}</small></td>
+                <td>{{ b.barber }}</td>
+                <td>{{ b.services.join(', ') }}</td>
+                <td class="nowrap">৳{{ b.total }}</td>
+                <td><span class="status" [ngClass]="'st-' + b.status" [class.await]="statusLabel(b) === 'Awaiting update'">{{ statusLabel(b) }}</span></td>
+              </tr>
+              <tr *ngIf="!filteredBookings().length"><td colspan="6" class="muted">No bookings here.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <h2>Customers</h2>
+    <div class="card">
+      <div class="row search-row"><input [(ngModel)]="q" placeholder="Search customer name"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>Visits</th><th>Spent</th><th>Last visit</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of filtered()">
+              <td>{{ c.name }}</td>
+              <td>{{ c.phone || '—' }}</td>
+              <td>{{ c.visits }}</td>
+              <td>৳{{ c.spent | number }}</td>
+              <td>{{ c.lastVisit | date: 'mediumDate' }}</td>
+            </tr>
+            <tr *ngIf="!filtered().length"><td colspan="5" class="muted">No customers have booked yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ================= Other tabs ================= -->
+  <app-owner-board *ngIf="tab === 'board'" (changed)="reload()"></app-owner-board>
+
+  <p class="muted" *ngIf="(tab === 'employees' || tab === 'services' || tab === 'schedule') && !setup">Loading…</p>
+  <ng-container *ngIf="setup">
+    <app-owner-employees *ngIf="tab === 'employees'" [setup]="setup" (changed)="reload()"></app-owner-employees>
+    <app-owner-services *ngIf="tab === 'services'" [setup]="setup" (changed)="reload()"></app-owner-services>
+    <app-owner-schedule *ngIf="tab === 'schedule'" [setup]="setup" (changed)="reload()"></app-owner-schedule>
+  </ng-container>
+</div>

@@ -1,0 +1,54 @@
+.card {
+  margin-bottom: 14px;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+h3 + .muted {
+  margin: 0 0 10px;
+}
+
+.small {
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+
+.save-bar {
+  position: sticky;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.save-bar.show {
+  border-color: var(--brand);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.save-bar .err {
+  margin: 0;
+  min-height: 0;
+}
+
+.ok {
+  color: #2e7d32;
+  font-size: 0.9rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

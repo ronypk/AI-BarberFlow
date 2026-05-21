@@ -1,0 +1,23 @@
+<div class="card">
+  <h3>Shop booking slots</h3>
+  <p class="muted">Default times customers can book. Employees use these unless you give them custom slots
+    <span *ngIf="customCount">({{ customCount }} employee(s) currently have custom slots)</span>.</p>
+  <app-slot-editor [slots]="slots" (slotsChange)="slots = $event; touch()"></app-slot-editor>
+</div>
+
+<div class="card">
+  <h3>Shop closed days</h3>
+  <p class="muted">On these days nobody can book at your shop.</p>
+  <app-off-days-editor who="The shop"
+                       [weekdays]="offWeekdays" (weekdaysChange)="offWeekdays = $event; touch()"
+                       [dates]="offDates" (datesChange)="offDates = $event; touch()"></app-off-days-editor>
+  <p class="muted small">Bookings already made for a day you close are kept — check the Overview tab and contact those customers.</p>
+</div>
+
+<div class="save-bar" [class.show]="dirty || notice || error">
+  <span class="err" *ngIf="error">{{ error }}</span>
+  <span class="ok" *ngIf="notice">✅ {{ notice }}</span>
+  <span class="muted" *ngIf="dirty && !error">You have unsaved changes</span>
+  <span class="spacer"></span>
+  <button type="button" class="btn" (click)="save()" [disabled]="!dirty || busy">{{ busy ? 'Saving…' : 'Save schedule' }}</button>
+</div>

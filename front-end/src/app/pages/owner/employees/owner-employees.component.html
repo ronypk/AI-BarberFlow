@@ -1,0 +1,111 @@
+<div class="bar">
+  <p class="muted">Your team. Set what each person does, when they work and their days off.</p>
+  <button type="button" class="btn" (click)="startAdd()" [disabled]="editingId !== null">+ Add employee</button>
+</div>
+
+<div class="notice" *ngIf="notice">✅ {{ notice }}</div>
+
+<!-- Editor (new) -->
+<ng-container *ngIf="editingId === 0">
+  <ng-container *ngTemplateOutlet="editor; context: { title: 'New employee' }"></ng-container>
+</ng-container>
+
+<div class="list">
+  <ng-container *ngFor="let b of setup.barbers">
+    <ng-container *ngIf="editingId === b.id; else cardTpl">
+      <ng-container *ngTemplateOutlet="editor; context: { title: 'Edit ' + b.name }"></ng-container>
+    </ng-container>
+
+    <ng-template #cardTpl>
+      <div class="card emp">
+        <div class="emp-main">
+          <span class="avatar">{{ initials(b.name) }}</span>
+          <div class="emp-info">
+            <div class="emp-name">{{ b.name }} <span class="muted small" *ngIf="b.phone">· {{ b.phone }}</span>
+              <span class="emp-rating" *ngIf="b.rating"><app-stars [value]="b.rating" size="sm"></app-stars> {{ b.rating }} <span class="muted small">({{ b.reviewCount }})</span></span>
+            </div>
+            <div class="tags">
+              <span class="pill" *ngFor="let n of serviceNames(b)">{{ n }}</span>
+              <span class="muted small" *ngIf="!b.serviceIds.length">No services assigned</span>
+            </div>
+            <div class="meta">
+              <span>🕘 {{ b.customSlots ? b.slots.length + ' custom slots' : 'Shop slots (' + b.slots.length + ')' }}</span>
+              <span>📅 {{ offSummary(b) }}</span>
+              <span *ngIf="b.upcoming">📌 {{ b.upcoming }} upcoming booking(s)</span>
+              <span *ngIf="b.breaks?.length">☕ Break {{ breakSummary(b) }}</span>
+              <span *ngIf="b.breakUntil" class="on-break">⏸ On break until {{ b.breakUntil | time12 }}</span>
+              <span>{{ b.hasLogin ? '🔑 Panel login: ' + b.email : '🔒 No panel login' }}</span>
+            </div>
+          </div>
+          <div class="emp-actions" *ngIf="confirmDeleteId !== b.id">
+            <button type="button" class="btn ghost" (click)="startEdit(b)" [disabled]="editingId !== null">Edit</button>
+            <button type="button" class="btn ghost danger" (click)="askDelete(b)" [disabled]="editingId !== null">Remove</button>
+          </div>
+        </div>
+        <div class="confirm" *ngIf="confirmDeleteId === b.id">
+          <span>Remove <b>{{ b.name }}</b> from your team?</span>
+          <span class="err" *ngIf="deleteError">{{ deleteError }}</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" (click)="confirmDeleteId = null" [disabled]="busy">Keep</button>
+          <button type="button" class="btn danger-solid" (click)="doDelete(b)" [disabled]="busy">Remove</button>
+        </div>
+      </div>
+    </ng-template>
+  </ng-container>
+  <div class="card muted" *ngIf="!setup.barbers.length && editingId !== 0">No employees yet. Add your first barber.</div>
+</div>
+
+<!-- Shared add/edit form -->
+<ng-template #editor let-title="title">
+  <div class="card editor">
+    <h3>{{ title }}</h3>
+
+    <div class="two">
+      <div><label>Name</label><input [(ngModel)]="form.name" placeholder="e.g. Sohel Rana"></div>
+      <div><label>Phone (optional)</label><input [(ngModel)]="form.phone" placeholder="01XXXXXXXXX"></div>
+    </div>
+
+    <h4>Services &amp; time</h4>
+    <p class="muted small">Tick what this employee does. Service time and price are set in the <b>Services</b> tab.</p>
+    <div class="svc-grid">
+      <label class="svc" *ngFor="let s of setup.services" [class.on]="form.serviceIds.includes(s.id)">
+        <input type="checkbox" [checked]="form.serviceIds.includes(s.id)" (change)="toggleService(s.id)">
+        <span class="svc-name">{{ s.name }}</span>
+        <span class="muted small">{{ s.duration }} min · ৳{{ s.price }}</span>
+      </label>
+      <span class="muted" *ngIf="!setup.services.length">Add services in the Services tab first.</span>
+    </div>
+
+    <h4>Booking slots</h4>
+    <div class="radio-row">
+      <label class="radio"><input type="radio" name="slotmode" [checked]="!form.customSlots" (change)="useCustomSlots(false)">
+        Use the shop's slots ({{ setup.shop.slots.length }})</label>
+      <label class="radio"><input type="radio" name="slotmode" [checked]="form.customSlots" (change)="useCustomSlots(true)">
+        Custom slots for this employee</label>
+    </div>
+    <app-slot-editor *ngIf="form.customSlots" [(slots)]="form.slots"></app-slot-editor>
+
+    <h4>Daily breaks</h4>
+    <p class="muted small">Customers can't book a time that falls inside a break (e.g. lunch or prayer).</p>
+    <app-breaks-editor [(breaks)]="form.breaks"></app-breaks-editor>
+
+    <h4>Days off / leave</h4>
+    <app-off-days-editor [who]="form.name || 'This employee'" [(weekdays)]="form.offWeekdays" [(dates)]="form.offDates"></app-off-days-editor>
+    <p class="muted small">Days the whole shop is closed (Schedule tab) apply to everyone automatically.</p>
+
+    <h4>Barber panel login</h4>
+    <p class="muted small">Give this employee their own login to see today's, upcoming and completed appointments with customer details. Leave email empty for no login.</p>
+    <div class="two">
+      <div><label>Login email</label><input type="email" [(ngModel)]="form.email" placeholder="employee@example.com" autocomplete="off"></div>
+      <div><label>{{ editingHasLogin ? 'New password (leave empty to keep)' : 'Password' }}</label>
+        <input type="password" [(ngModel)]="form.password" placeholder="At least 6 characters" autocomplete="new-password"></div>
+    </div>
+    <p class="muted small" *ngIf="editingHasLogin && !form.email.trim()">⚠️ Saving with an empty email removes this employee's login.</p>
+
+    <div class="err">{{ error }}</div>
+    <div class="editor-actions">
+      <button type="button" class="btn ghost" (click)="close()" [disabled]="busy">Cancel</button>
+      <button type="button" class="btn" (click)="save()" [disabled]="busy">{{ busy ? 'Saving…' : 'Save employee' }}</button>
+    </div>
+  </div>
+</ng-template>

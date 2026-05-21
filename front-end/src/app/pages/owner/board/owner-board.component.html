@@ -1,0 +1,145 @@
+<!-- ===== Toolbar ===== -->
+<div class="toolbar">
+  <div class="date-nav">
+    <button type="button" class="icon-btn" (click)="shift(-1)" aria-label="Previous day">‹</button>
+    <button type="button" class="today-btn" [class.on]="isToday" (click)="setDate(board?.today || date)">Today</button>
+    <button type="button" class="icon-btn" (click)="shift(1)" aria-label="Next day">›</button>
+    <div class="date-label">
+      <b>{{ date | date: 'EEEE' }}</b>
+      <span>{{ date | date: 'd MMMM y' }}</span>
+    </div>
+  </div>
+  <div class="tool-right">
+    <input type="date" class="date-input" [ngModel]="date" (ngModelChange)="setDate($event)" aria-label="Pick a date">
+    <button type="button" class="icon-btn" (click)="load()" [disabled]="loading" title="Refresh" aria-label="Refresh">↻</button>
+  </div>
+</div>
+
+<p class="err" *ngIf="error">{{ error }}</p>
+<div class="closed-banner" *ngIf="board?.shopClosed">🚫 The shop is closed on this day — customers can't book.</div>
+<div class="card muted" *ngIf="!board && loading">Loading schedule…</div>
+<div class="card muted" *ngIf="board && !board.barbers.length">No employees yet — add them in the Employees tab.</div>
+
+<div class="layout" *ngIf="board && board.barbers.length" [class.loading]="loading">
+  <!-- ===== Left (col-4): team + earnings ===== -->
+  <aside class="team">
+    <div class="day-total">
+      <span class="dt-label">{{ isToday ? "Today's" : (date | date: 'd MMM') }} earnings</span>
+      <b>৳{{ board.summary.earned | number }}</b>
+      <div class="dt-row">
+        <span>Expected <b>৳{{ board.summary.revenue | number }}</b></span>
+        <span>{{ board.summary.appointments }} appts</span>
+      </div>
+      <div class="dt-row">
+        <span>{{ board.summary.completed }} completed</span>
+        <span>{{ board.summary.free }} free slots</span>
+      </div>
+    </div>
+
+    <h4 class="team-head">Staff <span>{{ board.barbers.length }}</span></h4>
+
+    <button type="button" class="emp" *ngFor="let b of board.barbers"
+            [class.on]="b.id === selectedId" [class.is-off]="b.off" (click)="select(b)">
+      <span class="avatar">{{ initials(b.name) }}</span>
+      <span class="emp-body">
+        <span class="emp-top">
+          <b class="emp-name">{{ b.name }}</b>
+          <span class="earn" [title]="'Earned (completed) · expected ৳' + b.revenue">৳{{ b.earned | number }}</span>
+        </span>
+        <ng-container *ngIf="!b.off; else offTpl">
+          <span class="emp-meta">
+            <span class="m booked">{{ b.booked }} booked</span>
+            <span class="m free">{{ b.free }} free</span>
+            <span class="m brk" *ngIf="b.breakUntil">⏸ till {{ b.breakUntil | time12 }}</span>
+            <span class="m exp">of ৳{{ b.revenue | number }}</span>
+          </span>
+          <span class="util"><i [style.width.%]="utilisation(b)"></i></span>
+        </ng-container>
+        <ng-template #offTpl><span class="off-tag">{{ b.off }}</span></ng-template>
+      </span>
+    </button>
+  </aside>
+
+  <!-- ===== Right (col-8): selected employee's slots ===== -->
+  <section class="detail card" *ngIf="selected as s">
+    <header class="d-head">
+      <span class="avatar lg">{{ initials(s.name) }}</span>
+      <div class="d-title">
+        <h3>{{ s.name }}</h3>
+        <span class="muted">{{ date | date: 'EEEE, d MMM' }} · {{ s.slots.length }} slots</span>
+      </div>
+      <div class="d-stats" *ngIf="!s.off">
+        <div><b>{{ s.booked }}</b><span>Booked</span></div>
+        <div><b>{{ s.free }}</b><span>Free</span></div>
+        <div><b>{{ utilisation(s) }}%</b><span>Busy</span></div>
+        <div class="money"><b>৳{{ s.earned | number }}</b><span>Earned</span></div>
+      </div>
+    </header>
+
+    <div class="legend">
+      <span><i class="sw free"></i>Available</span>
+      <span><i class="sw booked"></i>Booked</span>
+      <span><i class="sw done"></i>Completed</span>
+      <span><i class="sw noshow"></i>No-show</span>
+      <span><i class="sw past"></i>Passed</span>
+      <span><i class="sw brk"></i>Break</span>
+    </div>
+
+    <div class="off-box" *ngIf="s.off && !s.slots.length">
+      <b>{{ s.off }}</b>
+      <span>{{ s.name }} has no slots on this day.</span>
+    </div>
+    <p class="muted" *ngIf="!s.off && !s.slots.length">No slots set for {{ s.name }}.</p>
+
+    <div class="group" *ngFor="let g of groups">
+      <div class="g-head">
+        <span>{{ g.icon }} {{ g.label }}</span>
+        <small>{{ g.slots.length }} slots</small>
+      </div>
+
+      <div class="slot" *ngFor="let sl of g.slots" [ngClass]="rowClass(sl)" [class.now]="sl.time === nowTime">
+        <div class="s-time">
+          <b>{{ sl.time | time12 }}</b>
+          <span class="now-tag" *ngIf="sl.time === nowTime">NOW</span>
+        </div>
+
+        <!-- Empty slot -->
+        <div class="s-body" *ngIf="!sl.booking">
+          <span class="s-status">{{ statusLabel(sl) }}</span>
+        </div>
+
+        <!-- Booked slot -->
+        <ng-container *ngIf="sl.booking as bk">
+          <div class="s-body">
+            <div class="s-main">
+              <b>{{ bk.customer }}</b>
+              <a class="phone" *ngIf="bk.customerPhone" [href]="'tel:' + bk.customerPhone">📞 {{ bk.customerPhone }}</a>
+            </div>
+            <div class="s-sub">
+              {{ bk.services.join(', ') }}<span *ngIf="bk.duration"> · {{ bk.duration }} min</span>
+            </div>
+            <div class="err small" *ngIf="actionErrorId === bk.id">{{ actionError }}</div>
+          </div>
+
+          <div class="s-side">
+            <span class="price">৳{{ bk.total }}</span>
+            <span class="badge">{{ statusLabel(sl) }}</span>
+
+            <div class="acts" *ngIf="started(bk)">
+              <button type="button" class="a ok" *ngIf="bk.status !== 'completed'" (click)="setStatus(bk, 'completed')" [disabled]="busyId === bk.id" title="Mark completed">✓ Done</button>
+              <button type="button" class="a warn" *ngIf="bk.status !== 'no_show'" (click)="setStatus(bk, 'no_show')" [disabled]="busyId === bk.id" title="Customer didn't come">No-show</button>
+              <button type="button" class="a" *ngIf="bk.status !== 'booked'" (click)="setStatus(bk, 'booked')" [disabled]="busyId === bk.id">Undo</button>
+            </div>
+            <div class="acts" *ngIf="!started(bk)">
+              <button type="button" class="a danger" *ngIf="confirmCancelId !== bk.id" (click)="confirmCancelId = bk.id">Cancel</button>
+              <ng-container *ngIf="confirmCancelId === bk.id">
+                <button type="button" class="a" (click)="confirmCancelId = null" [disabled]="busyId === bk.id">Keep</button>
+                <button type="button" class="a danger-solid" (click)="setStatus(bk, 'cancelled')" [disabled]="busyId === bk.id">Yes, cancel</button>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+</div>
