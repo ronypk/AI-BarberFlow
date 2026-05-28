@@ -1,0 +1,132 @@
+<div class="wrap">
+  <a routerLink="/customer">← Back to shops</a>
+
+  <div class="card info-card">
+    <p *ngIf="error">{{ error }}</p>
+    <p *ngIf="!d && !error">Loading…</p>
+    <ng-container *ngIf="d as x">
+      <h1 class="title">{{ x.shop.name }}</h1>
+      <p class="muted">{{ x.shop.address }}, {{ x.shop.city }}</p>
+      <p>{{ x.shop.description }}<span class="muted" *ngIf="!x.shop.description">No description yet.</span></p>
+      <span class="pill">🕘 {{ x.shop.openHours }}</span>
+      <span class="pill" *ngIf="x.shop.phone"> 📞 {{ x.shop.phone }}</span>
+    </ng-container>
+  </div>
+
+  <ng-container *ngIf="d as x">
+    <h2>Services</h2>
+    <div class="svc-cards" *ngIf="x.services.length">
+      <div class="card svc-card" *ngFor="let s of x.services">
+        <div class="svc-photo" [style.background-image]="s.image ? 'url(' + s.image + ')' : null"><span *ngIf="!s.image">✂️</span></div>
+        <div class="svc-info">
+          <b>{{ s.name }}</b>
+          <span class="muted small" *ngIf="s.description">{{ s.description }}</span>
+          <span class="svc-facts"><span class="pill">🕘 {{ s.duration }} min</span><b class="svc-price">৳{{ s.price }}</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="card muted" *ngIf="!x.services.length">The shop has not added services yet.</div>
+
+    <h2 id="book">Book with a barber</h2>
+    <div class="card booking">
+      <span class="muted" *ngIf="!x.barbers.length">No barbers listed yet.</span>
+
+      <ng-container *ngIf="x.barbers.length">
+        <!-- Step 1: barber + date -->
+        <section class="step">
+          <div class="step-head"><span class="num" [class.done]="barber">1</span><h3>Choose your barber &amp; date</h3></div>
+
+          <div class="barbers">
+            <button type="button" class="barber" *ngFor="let b of x.barbers"
+                    [class.on]="barber?.id === b.id" (click)="pickBarber(b)">
+              <span class="avatar">{{ initials(b.name) }}</span>
+              <span class="barber-name">{{ b.name }}</span>
+              <span class="b-rating" *ngIf="b.rating; else noRating"><app-stars [value]="b.rating" size="sm"></app-stars> {{ b.rating }} ({{ b.reviewCount }})</span>
+              <ng-template #noRating><small class="muted">No reviews yet</small></ng-template>
+              <small class="brk" *ngIf="b.breakUntil">⏸ Break till {{ b.breakUntil | time12 }}</small>
+              <small class="muted" *ngIf="!b.breakUntil && b.breaks?.length">☕ {{ b.breaks![0].start | time12 }}–{{ b.breaks![0].end | time12 }}</small>
+            </button>
+          </div>
+
+          <div class="days">
+            <button type="button" class="day" *ngFor="let dd of days" [class.on]="date === dd.value"
+                    [class.closed]="dayState(dd.value)" [disabled]="dayState(dd.value)" (click)="pickDate(dd.value)"
+                    [title]="dayState(dd.value) === 'closed' ? 'Shop closed' : dayState(dd.value) === 'off' ? barber?.name + ' is off' : ''">
+              <b>{{ dd.label }}</b>
+              <span>{{ dayState(dd.value) === 'closed' ? 'Closed' : dayState(dd.value) === 'off' ? 'Off' : dd.sub }}</span>
+            </button>
+            <label class="day other" [class.on]="!isQuickDay()">
+              <b>Other date</b>
+              <input type="date" [min]="today" [ngModel]="date" (ngModelChange)="pickDate($event)">
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 2: time -->
+        <section class="step" [class.locked]="!barber">
+          <div class="step-head">
+            <span class="num" [class.done]="time">2</span>
+            <h3>Pick a time <small class="muted" *ngIf="barber">· {{ barber.name }}, {{ date | date: 'EEE d MMM' }}</small></h3>
+          </div>
+          <app-slot-picker [shopId]="x.shop.id" [barberId]="barber?.id ?? null" [date]="date"
+                           [selected]="time" (selectedChange)="pickTime($event)"></app-slot-picker>
+        </section>
+
+        <!-- Step 3: services -->
+        <section class="step" [class.locked]="!time">
+          <div class="step-head"><span class="num" [class.done]="selected.size">3</span><h3>Choose services</h3></div>
+          <p class="muted" *ngIf="!time">Pick a time first.</p>
+          <div class="services" *ngIf="time">
+            <label class="service" *ngFor="let s of barberServices" [class.on]="selected.has(s.id)">
+              <input type="checkbox" [checked]="selected.has(s.id)" (change)="toggleService(s)">
+              <span class="svc-thumb" [style.background-image]="s.image ? 'url(' + s.image + ')' : null"><span *ngIf="!s.image">✂️</span></span>
+              <span class="service-name">{{ s.name }} <small class="muted">· {{ s.duration }} min</small></span>
+              <b class="price">৳{{ s.price }}</b>
+            </label>
+            <span class="muted" *ngIf="!barberServices.length">{{ barber?.name }} has no bookable services yet.</span>
+          </div>
+        </section>
+
+        <!-- Summary -->
+        <div class="summary">
+          <div class="summary-lines">
+            <div class="line"><span>Barber</span><b>{{ barber?.name || '—' }}</b></div>
+            <div class="line"><span>When</span><b>{{ time ? (date | date: 'EEE, d MMM') + ' · ' + (time | time12) : '—' }}</b></div>
+            <div class="line"><span>Services</span>
+              <b>{{ chosenServices.length ? (chosenServices.length + ' · ' + duration + ' min') : '—' }}</b></div>
+          </div>
+          <div class="total"><span>Total</span>৳{{ total }}</div>
+        </div>
+
+        <p class="policy" [class.warn]="insideChangeWindow">
+          <ng-container *ngIf="!insideChangeWindow">ℹ️ You can change or cancel this booking free of charge up to 24 hours before your appointment.</ng-container>
+          <ng-container *ngIf="insideChangeWindow">⚠️ This appointment is less than 24 hours away, so it can't be changed or cancelled after booking.</ng-container>
+        </p>
+
+        <div class="err">{{ bookError }}</div>
+        <button class="btn confirm-btn" [disabled]="!canBook" (click)="confirm()">
+          {{ busy ? 'Booking…' : 'Confirm booking' }}
+        </button>
+
+        <div class="success" *ngIf="booked as a">
+          ✅ You're booked with {{ barber?.name }} on {{ a.date | date: 'EEE, d MMM' }} at {{ a.time | time12 }} — total ৳{{ a.total }}, pay at the shop.
+          <a routerLink="/bookings">View my bookings →</a>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Reviews -->
+    <h2>Customer reviews</h2>
+    <div class="card reviews">
+      <div class="review" *ngFor="let r of x.reviews">
+        <div class="r-head">
+          <app-stars [value]="r.rating" size="sm"></app-stars>
+          <b>{{ r.customerName }}</b>
+          <span class="muted small">for {{ r.barberName }} · {{ r.createdAt | date: 'd MMM y' }}</span>
+        </div>
+        <p *ngIf="r.comment">{{ r.comment }}</p>
+      </div>
+      <span class="muted" *ngIf="!x.reviews?.length">No reviews yet. Customers can rate their barber after a completed visit.</span>
+    </div>
+  </ng-container>
+</div>
