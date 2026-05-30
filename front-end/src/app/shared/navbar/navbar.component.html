@@ -1,0 +1,16 @@
+<div class="nav">
+  <a class="logo" routerLink="/">Barber<span>Flow</span></a>
+  <div class="right">
+    <ng-container *ngIf="auth.user as u; else guest">
+      <ng-container *ngIf="u.role === 'customer'">
+        <a class="nav-link" routerLink="/customer" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Shops</a>
+        <a class="nav-link" routerLink="/bookings" routerLinkActive="on">My bookings</a>
+      </ng-container>
+      <a class="nav-link" *ngIf="u.role === 'barber'" routerLink="/barber" routerLinkActive="on">My panel</a>
+      <app-notifications></app-notifications>
+      <span class="user">{{ u.name }}</span>
+      <button class="btn ghost" (click)="auth.logout()">Logout</button>
+    </ng-container>
+    <ng-template #guest><a class="login-link" routerLink="/login">Login</a></ng-template>
+  </div>
+</div>
