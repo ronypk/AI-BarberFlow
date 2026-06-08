@@ -1,0 +1,14 @@
+.locate-btn {
+  margin-top: 10px;
+}
+
+.hint {
+  margin-top: 6px;
+}
+
+.map {
+  height: 260px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin-top: 6px;
+}

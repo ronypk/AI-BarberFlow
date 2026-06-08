@@ -1,0 +1,4 @@
+<button type="button" class="btn ghost locate-btn" (click)="useMyLocation()">📍 Use my current location</button>
+<div class="muted hint">…or click on the map to drop a pin.</div>
+<div #box class="map"></div>
+<div class="muted" *ngIf="lat !== null">Selected: {{ lat | number:'1.4-4' }}, {{ lng | number:'1.4-4' }}</div>
