@@ -1,0 +1,14 @@
+<div class="chips">
+  <span class="chip" *ngFor="let b of breaks; let i = index">
+    ☕ {{ b.start | time12 }} – {{ b.end | time12 }}
+    <button type="button" (click)="remove(i)" [attr.aria-label]="'Remove break ' + b.start">×</button>
+  </span>
+  <span class="muted" *ngIf="!breaks.length">No daily breaks.</span>
+</div>
+<div class="inline">
+  <input type="time" [(ngModel)]="start" aria-label="Break start">
+  <span class="muted">to</span>
+  <input type="time" [(ngModel)]="end" aria-label="Break end">
+  <button type="button" class="btn ghost" (click)="add()">Add break</button>
+</div>
+<div class="err" *ngIf="error">{{ error }}</div>
