@@ -1,0 +1,21 @@
+<button type="button" class="bell" (click)="toggle()" [attr.aria-label]="unread + ' unread notifications'" [attr.aria-expanded]="open">
+  🔔<span class="badge" *ngIf="unread">{{ unread > 9 ? '9+' : unread }}</span>
+</button>
+
+<div class="panel" *ngIf="open">
+  <div class="head">
+    <b>Notifications</b>
+    <button type="button" class="link" (click)="readAll()" *ngIf="unread">Mark all read</button>
+  </div>
+  <div class="list">
+    <button type="button" class="item" *ngFor="let n of items" [class.unread]="!n.read" (click)="openItem(n)">
+      <span class="ic">{{ icon(n) }}</span>
+      <span class="txt">
+        <b>{{ n.title }}</b>
+        <span>{{ n.body }}</span>
+        <small>{{ n.createdAt | date: 'd MMM, h:mm a' }}</small>
+      </span>
+    </button>
+    <p class="empty" *ngIf="!items.length">No notifications yet.</p>
+  </div>
+</div>
