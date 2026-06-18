@@ -1,0 +1,23 @@
+<label>Weekly off days <span class="muted">— {{ who }} is closed every…</span></label>
+<div class="days">
+  <button type="button" class="day" *ngFor="let n of names; let i = index"
+          [class.off]="weekdays.includes(i)" (click)="toggleDay(i)"
+          [title]="weekdays.includes(i) ? 'Off – click to make it a working day' : 'Working – click to make it an off day'">
+    {{ n }}
+    <small>{{ weekdays.includes(i) ? 'Off' : 'Open' }}</small>
+  </button>
+</div>
+
+<label>Holidays / specific off dates</label>
+<div class="inline">
+  <input type="date" [min]="today" [(ngModel)]="newDate">
+  <button type="button" class="btn ghost" (click)="addDate()" [disabled]="!newDate">Add date</button>
+</div>
+<div class="chips">
+  <span class="chip" *ngFor="let d of upcomingDates">
+    {{ d | date: 'EEE, d MMM y' }}
+    <button type="button" (click)="removeDate(d)" [attr.aria-label]="'Remove ' + d">×</button>
+  </span>
+  <span class="muted" *ngIf="!upcomingDates.length">No upcoming off dates.</span>
+  <span class="muted" *ngIf="pastCount">({{ pastCount }} past date(s) hidden)</span>
+</div>
