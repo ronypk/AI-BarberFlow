@@ -1,0 +1,40 @@
+<div class="tools">
+  <div>
+    <label>Add one time</label>
+    <div class="inline">
+      <input type="time" [(ngModel)]="newTime" (keyup.enter)="add()">
+      <button type="button" class="btn ghost" (click)="add()" [disabled]="!newTime">Add</button>
+    </div>
+  </div>
+  <div>
+    <label>Or generate a range</label>
+    <div class="inline">
+      <input type="time" [(ngModel)]="gen.start" title="Start">
+      <span class="muted">to</span>
+      <input type="time" [(ngModel)]="gen.end" title="End">
+      <span class="muted">every</span>
+      <select [(ngModel)]="gen.every" title="Interval">
+        <option [ngValue]="15">15 min</option>
+        <option [ngValue]="20">20 min</option>
+        <option [ngValue]="30">30 min</option>
+        <option [ngValue]="45">45 min</option>
+        <option [ngValue]="60">60 min</option>
+      </select>
+      <button type="button" class="btn ghost" (click)="generate()">Generate</button>
+    </div>
+  </div>
+</div>
+
+<div class="err" *ngIf="error">{{ error }}</div>
+
+<div class="chips">
+  <span class="chip" *ngFor="let t of slots">
+    {{ t | time12 }}
+    <button type="button" (click)="remove(t)" [attr.aria-label]="'Remove ' + t">×</button>
+  </span>
+  <span class="muted" *ngIf="!slots.length">No slots yet.</span>
+</div>
+<div class="foot" *ngIf="slots.length">
+  <span class="muted">{{ slots.length }} slot(s)</span>
+  <button type="button" class="link" (click)="clear()">Clear all</button>
+</div>
