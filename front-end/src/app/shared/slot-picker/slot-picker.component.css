@@ -1,0 +1,97 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  border: 1px solid #cfc8b8;
+}
+
+.dot.free { background: #fff; }
+.dot.taken { background: #f2c4bf; border-color: #e0a29b; }
+.dot.passed { background: var(--line); border-color: var(--line); }
+.dot.sel { background: var(--brand); border-color: var(--brand); }
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 9px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #fff;            /* available */
+  color: #1c1a17;
+  border: 1px solid #cfc8b8;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.slot:hover:not(:disabled) {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.slot.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.slot.booked {                 /* already booked */
+  background: #f2c4bf;
+  border-color: #e0a29b;
+  color: #8a2b22;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slot.past {                   /* passed today */
+  background: var(--line);
+  color: var(--mute);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.none {
+  margin-top: 10px;
+}
+
+.closed {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f2c4bf;
+  color: #8a2b22;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.dot.brk { background: #f3dca6; border-color: #e0b44a; }
+.dot.mine { background: #dfe6f5; border-color: #9fb2d9; }
+
+.slot.brk {                    /* barber on break */
+  background: #fbf1da;
+  border-color: #e0b44a;
+  color: #7a5200;
+  cursor: not-allowed;
+}
+
+.slot.mine {                   /* customer already booked elsewhere at this time */
+  background: #dfe6f5;
+  border-color: #9fb2d9;
+  color: #2c4373;
+  cursor: not-allowed;
+}

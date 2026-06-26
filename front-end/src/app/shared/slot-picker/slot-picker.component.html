@@ -1,0 +1,30 @@
+<div class="legend">
+  <span><i class="dot free"></i> Available</span>
+  <span><i class="dot taken"></i> Booked</span>
+  <span><i class="dot passed"></i> Passed</span>
+  <span *ngIf="anyBreak"><i class="dot brk"></i> Break</span>
+  <span *ngIf="anyMine"><i class="dot mine"></i> Your other booking</span>
+  <span><i class="dot sel"></i> Your pick</span>
+</div>
+
+<p class="muted" *ngIf="!barberId || !date">Choose a barber and a date to see available times.</p>
+<p class="muted" *ngIf="loading">Loading times…</p>
+<p class="err" *ngIf="error">{{ error }}</p>
+
+<div class="closed" *ngIf="!loading && closedReason">
+  🚫 {{ closedReason }}. Please choose another date{{ closedReason.includes('shop') ? '' : ' or barber' }}.
+</div>
+
+<ng-container *ngIf="!loading && barberId && date && !closedReason">
+  <div class="slots" *ngIf="slots.length">
+    <button type="button" class="slot" *ngFor="let s of slots"
+            [class.booked]="s.booked" [class.past]="s.past && !s.booked"
+            [class.brk]="s.onBreak && !s.booked && !s.past" [class.mine]="s.mine && !s.booked && !s.past && !s.onBreak"
+            [class.on]="selected === s.time"
+            [disabled]="!open(s)" (click)="pick(s)" [title]="title(s)">
+      {{ s.time | time12 }}
+    </button>
+  </div>
+  <p class="muted" *ngIf="!slots.length && !error">This shop hasn't set any time slots yet.</p>
+  <p class="muted none" *ngIf="slots.length && !freeCount">No free time on this day — try another date or barber.</p>
+</ng-container>
